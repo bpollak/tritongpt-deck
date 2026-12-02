@@ -4534,34 +4534,34 @@ export const slides = [
     "slug": "tritongpt-adoption-synthesis",
     "type": "content",
     "layout": "data-dashboard",
-    "title": "TritonGPT Adoption: The Baseline Stepped Up",
-    "subtitle": "One synthesis of prompts, embedded-widget use, and unique users · Jan 2025–Aug 2026",
+    "title": "TritonGPT Usage This Fall",
+    "subtitle": "Monthly production and widget activity, September–November 2026",
     "backgroundColor": "#F5F0E6",
     "dashboardSections": [
       {
         "type": "metric-grid",
         "items": [
           {
-            "value": "3.7×",
-            "label": "Monthly prompts · Aug 2026 vs. Jun 2026",
+            "value": "52,376",
+            "label": "Production prompts in November",
             "icon": "TrendingUp",
             "color": "#00629B"
           },
           {
-            "value": "170,939",
-            "label": "Peak monthly prompts · Aug 2026",
+            "value": "17,828",
+            "label": "Production sessions in November",
             "icon": "BarChart3",
             "color": "#00C6D7"
           },
           {
-            "value": "6%",
-            "label": "Widget share of August prompts",
+            "value": "5,655",
+            "label": "Unique production users in November",
             "icon": "Globe",
             "color": "#6E963B"
           },
           {
-            "value": "16,996",
-            "label": "Unique users · Aug 2026",
+            "value": "9,328",
+            "label": "Widget prompts in November",
             "icon": "Users",
             "color": "#FC8900"
           }
@@ -4572,26 +4572,26 @@ export const slides = [
         "items": [
           {
             "icon": "TrendingUp",
-            "stat": "What changed",
-            "detail": "Average monthly prompts rose from 21,950 in H1 2025 to 41,716 in H1 2026, then stepped up again to 154,902 in July and 170,939 in August 2026. Unique users went from 2,516 in June to 16,996 in August.",
+            "stat": "Production prompts",
+            "detail": "Prompt volume fell from 97,867 in September to 61,954 in October and 52,376 in November.",
             "color": "#00629B"
           },
           {
             "icon": "Globe",
-            "stat": "Why it likely changed",
-            "detail": "The pattern is consistent with more embedded channels, live campus data, mobile access, course integrations, and new student-facing use cases arriving with the summer enrollment cycle. Attribution is not yet sufficient to claim one cause.",
+            "stat": "Monthly users",
+            "detail": "Unique users fell from 11,939 in September to 5,147 in October, then rose to 5,655 in November.",
             "color": "#6E963B"
           },
           {
             "icon": "TrendingDown",
-            "stat": "What to watch",
-            "detail": "Widget traffic held flat at roughly 10,500 prompts a month while total prompts more than tripled, so the widget share fell from 25% in June to 6% in August. Whether the July–August level holds through fall is the open question.",
+            "stat": "Widget activity",
+            "detail": "Widget sessions fell from 8,215 in September to 6,067 in October and 5,331 in November.",
             "color": "#FC8900"
           }
         ]
       }
     ],
-    "claimNote": "Source: TritonGPT and widget analytics exports through Aug 2026 · actuals; causal explanation is explicitly an inference · reviewed Sep 2026",
+    "claimNote": "TritonGPT production and widget analytics, September–November 2026",
     "audiences": [
       "all",
       "technical",
@@ -4599,7 +4599,8 @@ export const slides = [
       "internal",
       "regent",
       "LMU"
-    ]
+    ],
+    "speakerNotes": "Matthew Holland, December 1, 2026, Teams. Unique users are counted for each month. The widget has its own prompt and session series."
   },
   {
     "id": 33,
@@ -4607,11 +4608,11 @@ export const slides = [
     "type": "content",
     "content": [],
     "title": "TritonGPT Usage Analytics",
-    "subtitle": "Sessions and Prompts (Jan 2025-Aug 2026)",
+    "subtitle": "Sessions and Prompts (Jan 2025–Nov 2026)",
     "layout": "analytics-chart",
     "backgroundColor": "#F5F0E6",
     "chartData": {
-      "title": "TritonGPT Sessions vs. Prompts (Jan 2025-Aug 2026)",
+      "title": "TritonGPT Sessions vs. Prompts (Jan 2025–Nov 2026)",
       "xAxis": [
         "Jan",
         "Feb",
@@ -4626,13 +4627,16 @@ export const slides = [
         "Nov",
         "Dec",
         "Jan '26",
-        "Feb '26",
-        "Mar '26",
-        "Apr '26",
-        "May '26",
-        "Jun '26",
-        "Jul '26",
-        "Aug '26"
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov"
       ],
       "xAxisTitle": "Month",
       "yAxis": [
@@ -4672,7 +4676,10 @@ export const slides = [
             57964,
             45821,
             154902,
-            170939
+            170939,
+            97867,
+            61954,
+            52376
           ],
           "areaFill": true
         },
@@ -4699,17 +4706,21 @@ export const slides = [
             15676,
             13513,
             44413,
-            49820
+            49820,
+            32787,
+            18521,
+            17828
           ],
           "areaFill": false
         }
       ]
     },
-    "claimNote": "Source: TritonGPT usage analytics export · actual monthly sessions and prompts through Aug 2026 · reviewed Sep 2026",
+    "claimNote": "TritonGPT monthly analytics through November 2026",
     "audiences": [
       "all",
       "PK"
-    ]
+    ],
+    "speakerNotes": "Historical figures through August come from the TritonGPT analytics export. Matthew Holland supplied the September, October and November 2026 production and widget counts in Teams on December 1, 2026."
   },
   {
     "id": 34,
@@ -4717,11 +4728,11 @@ export const slides = [
     "type": "content",
     "content": [],
     "title": "TritonGPT Widget Analytics",
-    "subtitle": "Widget Sessions and Prompts (Jul 2025-Aug 2026)",
+    "subtitle": "Widget Sessions and Prompts (Jul 2025–Nov 2026)",
     "layout": "analytics-chart",
     "backgroundColor": "#F5F0E6",
     "chartData": {
-      "title": "TritonGPT Widget - Sessions vs. Prompts (Jul 2025-Aug 2026)",
+      "title": "TritonGPT Widget - Sessions vs. Prompts (Jul 2025–Nov 2026)",
       "xAxis": [
         "Jul",
         "Aug",
@@ -4730,16 +4741,20 @@ export const slides = [
         "Nov",
         "Dec",
         "Jan '26",
-        "Feb '26",
-        "Mar '26",
-        "Apr '26",
-        "May '26",
-        "Jun '26",
-        "Jul '26",
-        "Aug '26"
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov"
       ],
       "xAxisTitle": "Month",
       "yAxis": [
+        "16,000",
         "14,000",
         "12,000",
         "10,000",
@@ -4749,7 +4764,7 @@ export const slides = [
         "2,000",
         "0"
       ],
-      "maxValue": 14000,
+      "maxValue": 16000,
       "series": [
         {
           "name": "Widget Prompts",
@@ -4768,7 +4783,10 @@ export const slides = [
             10296,
             11590,
             10532,
-            10527
+            10527,
+            15346,
+            11185,
+            9328
           ],
           "areaFill": true
         },
@@ -4789,17 +4807,21 @@ export const slides = [
             5531,
             6010,
             5597,
-            5562
+            5562,
+            8215,
+            6067,
+            5331
           ],
           "areaFill": false
         }
       ]
     },
-    "claimNote": "Source: TritonGPT widget analytics export · actual monthly sessions and prompts through Aug 2026 · reviewed Sep 2026",
+    "claimNote": "TritonGPT monthly analytics through November 2026",
     "audiences": [
       "all",
       "PK"
-    ]
+    ],
+    "speakerNotes": "Historical figures through August come from the TritonGPT analytics export. Matthew Holland supplied the September, October and November 2026 production and widget counts in Teams on December 1, 2026."
   },
   {
     "id": 35,
@@ -4807,11 +4829,11 @@ export const slides = [
     "type": "content",
     "content": [],
     "title": "TritonGPT User Growth",
-    "subtitle": "Unique Users (Aug 2025-Aug 2026)",
+    "subtitle": "Unique Users (Aug 2025–Nov 2026)",
     "layout": "analytics-chart",
     "backgroundColor": "#F5F0E6",
     "chartData": {
-      "title": "TritonGPT Unique Users (Aug 2025-Aug 2026)",
+      "title": "TritonGPT Unique Users (Aug 2025–Nov 2026)",
       "xAxis": [
         "Aug",
         "Sep",
@@ -4819,13 +4841,16 @@ export const slides = [
         "Nov",
         "Dec",
         "Jan '26",
-        "Feb '26",
-        "Mar '26",
-        "Apr '26",
-        "May '26",
-        "Jun '26",
-        "Jul '26",
-        "Aug '26"
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov"
       ],
       "xAxisTitle": "Month",
       "yAxis": [
@@ -4855,17 +4880,21 @@ export const slides = [
             3161,
             2516,
             16396,
-            16996
+            16996,
+            11939,
+            5147,
+            5655
           ],
           "areaFill": true
         }
       ]
     },
-    "claimNote": "Source: TritonGPT usage analytics export · actual monthly unique users through Aug 2026 · reviewed Sep 2026",
+    "claimNote": "TritonGPT monthly analytics through November 2026",
     "audiences": [
       "all",
       "PK"
-    ]
+    ],
+    "speakerNotes": "Historical figures through August come from the TritonGPT analytics export. Matthew Holland supplied the September, October and November 2026 production and widget counts in Teams on December 1, 2026."
   },
   {
     "id": 35.3,
