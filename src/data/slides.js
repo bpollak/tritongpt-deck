@@ -4897,6 +4897,88 @@ export const slides = [
     "speakerNotes": "Historical figures through August come from the TritonGPT analytics export. Matthew Holland supplied the September, October and November 2026 production and widget counts in Teams on December 1, 2026."
   },
   {
+    "id": 35.1,
+    "slug": "tritonai-harness-usage-analytics",
+    "type": "content",
+    "content": [],
+    "title": "TritonAI Harness Usage",
+    "subtitle": "Monthly activity, July–November 2026",
+    "layout": "analytics-chart",
+    "backgroundColor": "#F5F0E6",
+    "chartData": {
+      "title": "Completed turns and visits, July–November 2026",
+      "xAxis": [
+        "Jul*",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov"
+      ],
+      "xAxisTitle": "Month in 2026",
+      "yAxis": [
+        "40,000",
+        "30,000",
+        "20,000",
+        "10,000",
+        "0"
+      ],
+      "maxValue": 40000,
+      "series": [
+        {
+          "name": "Completed turns",
+          "color": "#00629B",
+          "data": [
+            1310,
+            4393,
+            6721,
+            17375,
+            34791
+          ],
+          "areaFill": true
+        },
+        {
+          "name": "Visits",
+          "color": "#00A99D",
+          "data": [
+            431,
+            1503,
+            2198,
+            7208,
+            13219
+          ],
+          "areaFill": false
+        }
+      ],
+      "insights": [
+        {
+          "icon": "BarChart3",
+          "stat": "34,791",
+          "label": "Completed turns in November, up 100% from October",
+          "color": "#00629B"
+        },
+        {
+          "icon": "Layers",
+          "stat": "5,599",
+          "label": "Threads created in November",
+          "color": "#6E963B"
+        },
+        {
+          "icon": "Users",
+          "stat": "5,561",
+          "label": "Plausible visitors in November",
+          "color": "#FC8900"
+        }
+      ],
+      "footnote": "*July tracking began July 17. A visit is a Plausible session. The same person can count as a visitor on multiple days."
+    },
+    "sourceUrl": "https://tritonai-analytics.ucsd.edu/tritonai-harness",
+    "speakerNotes": "Source: the TritonAI Harness Plausible dashboard, exported December 2, 2026. The all-time export grouped by calendar month supplies visits and visitors. Each month’s conversions export supplies completed provider turns (provider.turn.completed) and new threads (thread.created). November recorded 34,791 completed turns versus 17,375 in October and 13,219 visits versus 7,208 in October. The November visitor count is Plausible’s telemetry measure. Unique installations and authenticated people are separate measures. July is partial and December is still in progress.",
+    "audiences": [
+      "all",
+      "PK"
+    ]
+  },
+  {
     "id": 35.3,
     "slug": "class-planner-indexed-comparison",
     "type": "content",

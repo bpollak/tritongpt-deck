@@ -6144,7 +6144,9 @@ const Slide = ({ slide, staticPreview = false }) => {
         // Fixed viewBox dimensions - this ensures consistent scaling
         const vbWidth = 1000;
         const vbHeight = slide.chartData.insights ? 320 : 450;
-        const margin = { top: 50, right: 30, bottom: denseChart ? 74 : 50, left: 92 };
+        // A second series can put a value label below a point near the baseline.
+        const lowPointLabels = !denseChart && slide.chartData.series.length > 1 && slide.chartData.insights;
+        const margin = { top: 50, right: lowPointLabels ? 48 : 30, bottom: denseChart || lowPointLabels ? 74 : 50, left: 92 };
         const plotWidth = vbWidth - margin.left - margin.right;
         const plotHeight = vbHeight - margin.top - margin.bottom;
 
@@ -6304,7 +6306,7 @@ const Slide = ({ slide, staticPreview = false }) => {
                     {/* X-Axis Labels - inside SVG for perfect alignment */}
                     {slide.chartData.xAxis.map((label, idx) => {
                       const x = margin.left + (idx / (dataPoints - 1)) * plotWidth;
-                      const y = margin.top + plotHeight + (denseChart ? 54 : 30);
+                      const y = margin.top + plotHeight + (denseChart || lowPointLabels ? 54 : 30);
                       return (
                         <text
                           key={`xaxis-${idx}`}

@@ -125,6 +125,7 @@ export const slideManagerState = {
     "tritongpt-usage-analytics",
     "tritongpt-widget-analytics",
     "tritongpt-user-growth",
+    "tritonai-harness-usage-analytics",
     "tritongpt-established-assistants",
     "ai-portfolio-at-scale",
     "ai-portfolio-pilots",
@@ -674,6 +675,10 @@ export const slideManagerState = {
     ],
     "tritongpt-widget-analytics": [
       "all"
+    ],
+    "tritonai-harness-usage-analytics": [
+      "all",
+      "PK"
     ],
     "tritongpt-user-growth": [
       "all",
