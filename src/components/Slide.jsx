@@ -1541,7 +1541,7 @@ const Slide = ({ slide, staticPreview = false }) => {
               </div>
             )}
           </div>
-          <div className="flex-1 min-h-0 flex items-end gap-2 sm:gap-3 md:gap-5 px-1 sm:px-2 border-b-2 border-ucsd-navy/15">
+          <div className="stacked-column-row flex-1 min-h-0 flex items-end gap-2 sm:gap-3 md:gap-5 px-1 sm:px-2 border-b-2 border-ucsd-navy/15">
             {items.map((item, i) => {
               const total = totalOf(item);
               const pct = (total / max) * barCeiling;
@@ -1549,7 +1549,7 @@ const Slide = ({ slide, staticPreview = false }) => {
                 <div key={i} className="flex-1 h-full flex items-end justify-center">
                   <div className="relative w-full" style={{ height: `${pct}%` }}>
                     <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 + i * 0.08, duration: 0.4 }}
-                      className="absolute left-0 right-0 -top-5 sm:-top-7 md:-top-9 text-center text-ucsd-navy font-black text-xs sm:text-lg md:text-2xl leading-none whitespace-nowrap">
+                      className="stacked-column-value absolute left-0 right-0 -top-5 sm:-top-7 md:-top-9 text-center text-ucsd-navy font-black text-xs sm:text-lg md:text-2xl leading-none whitespace-nowrap">
                       {item.displayValue}
                     </motion.div>
                     <motion.div className="absolute inset-0 rounded-t-md sm:rounded-t-lg overflow-hidden flex flex-col-reverse origin-bottom"
@@ -1565,7 +1565,7 @@ const Slide = ({ slide, staticPreview = false }) => {
               );
             })}
           </div>
-          <div className="flex gap-2 sm:gap-3 md:gap-5 px-1 sm:px-2 mt-1">
+          <div className="stacked-column-row flex gap-2 sm:gap-3 md:gap-5 px-1 sm:px-2 mt-1">
             {items.map((item, i) => (
               <div key={i} className="flex-1 text-center">
                 <div className={`text-[11px] sm:text-sm md:text-base font-bold leading-tight ${item.highlight ? 'text-ucsd-orange' : 'text-ucsd-navy'}`}>{item.label}</div>

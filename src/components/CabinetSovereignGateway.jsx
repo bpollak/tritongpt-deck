@@ -41,7 +41,7 @@ export default function CabinetSovereignGateway({ slide }) {
         <span className="cabinet-gw-hub-kicker">{g.hub.name}</span>
         <strong>{g.hub.value}</strong>
         <p>{g.hub.detail}</p>
-        <div className="cabinet-gw-bars" role="img" aria-label="Monthly gateway tokens, January to September 2026">
+        <div className="cabinet-gw-bars" role="img" aria-label={`Monthly gateway tokens, January to ${gatewayMonthly.at(-1).label} 2026`}>
           {gatewayMonthly.map(m => {
             const total = m.selfHostedTokens + m.cloudTokens;
             return <div key={m.month} className="cabinet-gw-bar" title={`${m.label}: ${(total / 1e9).toFixed(1)}B tokens`}>

@@ -1,5 +1,5 @@
 // Public Gateway aggregates from https://tritonai.ucsd.edu/developer-apis/index.html#gateway-usage.
-// January–October 2026; source reviewed November 3, 2026 (October from Dominic Feliton's November 2 export).
+// January–November 2026; November source reviewed December 2, 2026.
 // Keep exact counts for geometry; round only presentation labels.
 const monthly = [
   {
@@ -61,6 +61,12 @@ const monthly = [
     "label": "October",
     "selfHostedTokens": 58970967701,
     "cloudTokens": 12327787313
+  },
+  {
+    "month": "2026-11",
+    "label": "November",
+    "selfHostedTokens": 129416732360,
+    "cloudTokens": 23776435525
   }
 ];
 
@@ -71,17 +77,17 @@ export const gatewayUsageDashboard = {
   layout: 'data-dashboard',
   compact: true,
   title: 'TritonAI LLM Gateway Usage',
-  subtitle: 'Aggregate API activity across UC San Diego, January 1–October 31, 2026. No user-level records.',
+  subtitle: 'Aggregate API activity across UC San Diego, January 1–November 30, 2026. No user-level records.',
   backgroundColor: '#F5F0E6',
   dashboardSections: [
     {
       type: 'metric-grid',
       variant: 'strip',
       items: [
-        { value: '598.3B', label: 'Tokens processed', icon: 'Database', color: '#00629B' },
-        { value: '166.8M', label: 'API request records', icon: 'BarChart3', color: '#00C6D7' },
-        { value: '89.6%', label: 'Tokens on self-hosted and internal routes', icon: 'Server', color: '#6E963B' },
-        { value: '71.3B', label: 'Tokens in October', icon: 'TrendingUp', color: '#FC8900' }
+        { value: '751.5B', label: 'Tokens processed', icon: 'Database', color: '#00629B' },
+        { value: '173.2M', label: 'API request records', icon: 'BarChart3', color: '#00C6D7' },
+        { value: '88.6%', label: 'Tokens on self-hosted and internal routes', icon: 'Server', color: '#6E963B' },
+        { value: '153.2B', label: 'Tokens in November', icon: 'TrendingUp', color: '#FC8900' }
       ]
     },
     {
@@ -97,9 +103,9 @@ export const gatewayUsageDashboard = {
         cloud: row.cloudTokens / 1e9,
         displayValue: `${billions(row.selfHostedTokens + row.cloudTokens)}B`,
         annotation: `${billions(row.selfHostedTokens)}B / ${billions(row.cloudTokens)}B cloud`,
-        highlight: row.month === '2026-10'
+        highlight: row.month === '2026-11'
       })),
-      caption: 'October was about level with September (down 0.6%), with more on self-hosted routes. August remains the highest-volume month.'
+      caption: 'November volume rose 115% from October, reaching the highest monthly total this year.'
     },
     {
       type: 'stat-callouts',
@@ -107,8 +113,8 @@ export const gatewayUsageDashboard = {
       items: [
         {
           icon: 'Server',
-          stat: 'October route mix',
-          detail: '59.0B tokens on self-hosted and internal routes (up 5.9%); 12.3B on cloud routes (down 23.1%).',
+          stat: 'November route mix',
+          detail: '129.4B tokens on self-hosted and internal routes and 23.8B on cloud routes.',
           color: '#00629B'
         },
         {
@@ -121,8 +127,8 @@ export const gatewayUsageDashboard = {
     }
   ],
   sourceUrl: 'https://tritonai.ucsd.edu/developer-apis/index.html#gateway-usage',
-  claimNote: 'Source: TritonAI Gateway usage · Jan–Oct 2026 · source reviewed Nov 3, 2026',
-  speakerNotes: 'Gateway usage measures shared model access, not TritonGPT chat sessions or Harness adoption. January–October reconciles to 598,326,063,857 input and output tokens and 166,831,485 request records. October totals 71,298,755,014 tokens: 58,970,967,701 self-hosted/internal and 12,327,787,313 cloud. October has 9,801,361 request records across all 31 days. The 89.6% year-to-date share is the non-cloud remainder, including internal routes; do not describe all of it as on-premises GPU inference. Volume alone does not establish the cause of the monthly change. Cache-read and cache-creation fields are not added separately; earlier exports lack those fields, so an upstream definition change cannot be entirely ruled out. Labels are rounded; chart heights use exact public aggregates. Source: https://tritonai.ucsd.edu/developer-apis/index.html#gateway-usage, reviewed November 3, 2026.'
+  claimNote: 'Source: TritonAI Gateway usage · Jan–Nov 2026 · source reviewed Dec 2, 2026',
+  speakerNotes: 'The gateway recorded 751,519,231,742 tokens and 173,227,645 requests from January through November. November accounted for 153,193,167,885 tokens and 6,396,160 requests across 30 days. The hosting report classified 129,416,732,059 tokens as self-hosted and 23,776,435,525 as cloud. The chart groups the remaining 301 unclassified tokens with internal routes, consistent with earlier months. The 88.6% year-to-date share covers self-hosted and internal routes. Requests include successful and failed calls. Tokens include recorded input and output without adding cache fields separately. These figures measure shared gateway traffic across applications. Source reviewed December 2, 2026.'
 };
 
 export const gatewayMonthly = monthly;
