@@ -2939,9 +2939,20 @@ const HarnessRecapVariant = ({ slide }) => {
 
   return (
     <Shell>
-      <Marker slide={slide}>{slide.marker}</Marker>
-
-      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[3cqh]" style={{ maxWidth: '92cqw' }}>
+      {/* One column, top to bottom: the kicker, title, cards, growth arrow, and
+          program chips stack in flow, so longer card text pushes the arrow down
+          instead of running under it, and the kicker never sits on the title. */}
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[4.2cqh] bottom-[11cqh] flex flex-col">
+      <div style={{ maxWidth: '92cqw' }}>
+        {slide.marker && !isCitizenAudience(slide) && (
+          <motion.div
+            {...fade(0.05, -4)}
+            className="mb-2 text-[15px] uppercase"
+            style={{ color: T.coral, fontFamily: T.mono, fontWeight: 600, letterSpacing: '0.26em' }}
+          >
+            {slide.marker}
+          </motion.div>
+        )}
         <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(38px, 3.8cqw, 60px)', fontWeight: 520 }}>
           <PartText parts={slide.parts || [{ text: 'Recap: rubric, harness, expectations.' }]} />
         </h1>
@@ -2952,8 +2963,10 @@ const HarnessRecapVariant = ({ slide }) => {
         )}
       </div>
 
+      {/* The rubric, arrow, and chips sit centred in the space under the title. */}
+      <div className="flex min-h-0 flex-1 flex-col justify-center pb-4">
       {/* 5-level rubric — main visual */}
-      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[14cqh] grid grid-cols-5 gap-3">
+      <div className="mt-7 grid grid-cols-5 items-stretch gap-3">
         {rubric.map((level, index) => {
           const accentColor = level.color || T.coralDark;
           const fillColor = level.fill || '#fff8f2';
@@ -2975,7 +2988,7 @@ const HarnessRecapVariant = ({ slide }) => {
             <Card
               key={`${level.label}-${index}`}
               delay={0.5 + index * 0.08}
-              className="flex min-h-[420px] flex-col p-5"
+              className="flex min-h-[300px] flex-col p-5"
               style={{
                 borderColor: accentColor,
                 background: fillColor,
@@ -3006,7 +3019,7 @@ const HarnessRecapVariant = ({ slide }) => {
               <div className="mt-4" style={{ fontSize: 26, lineHeight: 1.06, fontWeight: 700, color: accentColor }}>
                 {level.label}
               </div>
-              <div className="mt-4 flex-1" style={{ color: T.ink, fontSize: 19.5, lineHeight: 1.42 }}>
+              <div className="mt-4 flex-1" style={{ color: T.ink, fontSize: 18.5, lineHeight: 1.4 }}>
                 {renderAnchor(level.anchor || level.body)}
               </div>
             </Card>
@@ -3015,7 +3028,7 @@ const HarnessRecapVariant = ({ slide }) => {
       </div>
 
       {/* Movement indicator — gradient arrow tight under the rubric */}
-      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[57cqh] flex items-center gap-3">
+      <div className="mt-6 flex items-center gap-3">
         <span className="text-[13px] uppercase shrink-0" style={{ color: T.muted, fontFamily: T.mono, letterSpacing: '0.22em', fontWeight: 800 }}>
           Direction of growth
         </span>
@@ -3043,7 +3056,7 @@ const HarnessRecapVariant = ({ slide }) => {
       {slide.bottomLine && (
         <motion.div
           {...fade(1.0)}
-          className="absolute left-[4.8cqw] right-[4.8cqw] top-[65cqh] flex items-start gap-5"
+          className="mt-5 flex items-start gap-5"
         >
           {slide.bottomLineLabel && (
             <span
@@ -3070,7 +3083,7 @@ const HarnessRecapVariant = ({ slide }) => {
       {slide.poweredBy && (
         <motion.div
           {...fade(1.2)}
-          className="absolute left-[4.8cqw] right-[4.8cqw] top-[67cqh] flex items-center gap-4 flex-wrap"
+          className="mt-6 flex items-center gap-4 flex-wrap"
         >
           <span className="text-[13px] uppercase shrink-0" style={{ color: T.muted, fontFamily: T.mono, letterSpacing: '0.22em', fontWeight: 800 }}>
             {slide.poweredByLabel || 'Powered by the program'}
@@ -3094,6 +3107,8 @@ const HarnessRecapVariant = ({ slide }) => {
           </div>
         </motion.div>
       )}
+      </div>
+      </div>
     </Shell>
   );
 };
