@@ -5,8 +5,6 @@ import { AUDIENCE_TYPES } from '../../src/data/audiences.js';
 import { SLIDE_SLUG_PATTERN } from '../../src/data/slidePermalinks.js';
 import { buildSlideManagerRegistry } from '../../src/data/slideRegistry.js';
 
-const allowedAudiences = new Set(AUDIENCE_TYPES);
-
 const collectLocalMediaReferences = (value, trail = 'slides', refs = []) => {
   if (Array.isArray(value)) {
     value.forEach((item, index) => collectLocalMediaReferences(item, `${trail}[${index}]`, refs));
@@ -51,8 +49,9 @@ const writeIfChanged = async (targetPath, content) => {
 
 export const createSlidesModuleContent = (slides) => `export const slides = ${JSON.stringify(slides, null, 2)};\n`;
 
-export const validateSlides = async (slides, { rootDir }) => {
+export const validateSlides = async (slides, { rootDir, allowedAudiences: allowedList = AUDIENCE_TYPES }) => {
   const errors = [];
+  const allowedAudiences = new Set(allowedList);
 
   if (!Array.isArray(slides) || slides.length === 0) {
     return ['The merged slide deck must contain a non-empty `slides` array.'];

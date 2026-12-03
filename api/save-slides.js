@@ -1,33 +1,26 @@
-// Vercel Serverless Function to save slide audience tags, order, and removals.
-import vm from 'node:vm';
-
-import { AUDIENCE_TYPES } from '../src/data/audiences.js';
+// Vercel Serverless Function behind the slide library's "Publish" button.
+// It saves manager-owned state only (src/data/slideManagerState.js): library
+// order, removals, audience tags, and the views made in the slide library.
+// Slide content stays in src/data/slides.js and is never written here.
+import { BUILT_IN_AUDIENCE_TYPES } from '../src/data/audiences.js';
 import {
-  buildSlideManagerStateFromSlides,
+  buildPublishedSlideManagerState,
   createSlideManagerStateModuleContent,
+  parseSlideManagerStateModule,
   validateSlideManagerState
 } from '../src/data/slideManagerStateUtils.js';
+import { parseSlidesModuleSource } from '../src/data/slidesModuleParser.js';
 
 const decodeGitHubFile = (fileData) => Buffer.from(fileData.content || '', 'base64').toString('utf8');
 
-const parseSlidesModule = (source) => {
-  try {
-    const context = { globalThis: {} };
-    vm.createContext(context);
-    vm.runInContext(
-      source.replace(/export\s+const\s+slides\s*=\s*/, 'globalThis.__slides = '),
-      context,
-      { timeout: 1000 }
-    );
+const describeCommit = ({ views, deletedViewIds, slides }) => {
+  const names = (Array.isArray(views) ? views : []).map((view) => String(view?.label || view?.id || '').trim()).filter(Boolean);
+  const deletedCount = Array.isArray(deletedViewIds) ? deletedViewIds.length : 0;
 
-    if (!Array.isArray(context.globalThis.__slides)) {
-      throw new Error('slides export is not an array');
-    }
-
-    return context.globalThis.__slides;
-  } catch (error) {
-    throw new Error('Could not parse src/data/slides.js');
-  }
+  if (Array.isArray(slides)) return 'Update slide manager state via slide library';
+  if (names.length === 1 && deletedCount === 0) return `Publish view "${names[0].slice(0, 80)}" via slide library`;
+  if (names.length === 0 && deletedCount > 0) return `Remove ${deletedCount} view${deletedCount === 1 ? '' : 's'} via slide library`;
+  return 'Update views via slide library';
 };
 
 export default async function handler(req, res) {
@@ -54,10 +47,20 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { slides } = req.body;
+    const { slides, views, deletedViewIds, base } = req.body || {};
+    const hasSlides = slides !== undefined && slides !== null;
+    const hasViewChanges = views !== undefined || deletedViewIds !== undefined;
 
-    if (!slides || !Array.isArray(slides)) {
+    if (hasSlides && !Array.isArray(slides)) {
       return res.status(400).json({ error: 'Invalid slides data' });
+    }
+
+    if (!hasSlides && !hasViewChanges) {
+      return res.status(400).json({ error: 'Nothing to save' });
+    }
+
+    if ((views !== undefined && !Array.isArray(views)) || (deletedViewIds !== undefined && !Array.isArray(deletedViewIds))) {
+      return res.status(400).json({ error: 'Invalid views data' });
     }
 
     // GitHub API setup
@@ -93,20 +96,55 @@ export default async function handler(req, res) {
 
     const slidesFileData = await getRepoFile(SLIDES_FILE_PATH);
     const stateFileData = await getRepoFile(STATE_FILE_PATH, { required: false });
-    const baseSlides = parseSlidesModule(decodeGitHubFile(slidesFileData));
-    const nextState = buildSlideManagerStateFromSlides(baseSlides, slides);
-    const validationErrors = validateSlideManagerState(baseSlides, nextState, { allowedAudiences: AUDIENCE_TYPES });
+
+    // Replacing the library order and tags from a page that was opened before
+    // the deck last changed would undo that change, so it is refused. Saving
+    // only library-made views merges into the current state and needs no check.
+    if (hasSlides && base && (
+      (base.slidesSha && base.slidesSha !== slidesFileData.sha)
+      || (base.stateSha && stateFileData?.sha && base.stateSha !== stateFileData.sha)
+    )) {
+      return res.status(409).json({
+        error: 'The deck changed after this page was opened',
+        details: 'Reload the slide library to get the current deck, then make the change again.'
+      });
+    }
+
+    const baseSlides = parseSlidesModuleSource(decodeGitHubFile(slidesFileData));
+    const currentState = stateFileData ? parseSlideManagerStateModule(decodeGitHubFile(stateFileData)) : undefined;
+    const { state: nextState, errors: viewErrors } = buildPublishedSlideManagerState({
+      baseSlides,
+      currentState,
+      incomingSlides: hasSlides ? slides : undefined,
+      views,
+      deletedViewIds
+    });
+    const validationErrors = [
+      ...viewErrors,
+      ...validateSlideManagerState(baseSlides, nextState, { allowedAudiences: BUILT_IN_AUDIENCE_TYPES })
+    ];
 
     if (validationErrors.length > 0) {
       return res.status(400).json({
         error: 'Slide manager state validation failed',
-        details: validationErrors
+        details: [...new Set(validationErrors)]
       });
     }
 
     const fileContent = createSlideManagerStateModuleContent(nextState);
+
+    if (stateFileData && fileContent === decodeGitHubFile(stateFileData)) {
+      return res.status(200).json({
+        success: true,
+        unchanged: true,
+        message: 'Nothing changed, so nothing was published',
+        stateSha: stateFileData.sha,
+        views: nextState.views || []
+      });
+    }
+
     const body = {
-      message: 'Update slide manager state via admin panel',
+      message: describeCommit({ views, deletedViewIds, slides: hasSlides ? slides : undefined }),
       content: Buffer.from(fileContent).toString('base64'),
       branch: BRANCH
     };
@@ -131,6 +169,12 @@ export default async function handler(req, res) {
 
     if (!updateResponse.ok) {
       const errorData = await updateResponse.json();
+      if (updateResponse.status === 409) {
+        return res.status(409).json({
+          error: 'Someone else published at the same moment',
+          details: 'Wait a few seconds and publish again.'
+        });
+      }
       if (errorData?.message?.includes('Resource not accessible by personal access token')) {
         return res.status(500).json({
           error: 'Failed to update file: GITHUB_TOKEN lacks Contents write permission for this repository',
@@ -145,7 +189,9 @@ export default async function handler(req, res) {
     return res.status(200).json({
       success: true,
       message: 'Slides updated successfully',
-      commit: result.commit.sha
+      commit: result.commit.sha,
+      stateSha: result.content?.sha || null,
+      views: nextState.views || []
     });
 
   } catch (error) {

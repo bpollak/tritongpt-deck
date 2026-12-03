@@ -1,18 +1,19 @@
 import fs from 'node:fs/promises'
+import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import vm from 'node:vm'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { AUDIENCE_TYPES } from './src/data/audiences.js'
+import { BUILT_IN_AUDIENCE_TYPES } from './src/data/audiences.js'
 import {
-  applySlideManagerState,
-  buildSlideManagerStateFromSlides,
+  buildPublishedSlideManagerState,
   createSlideManagerStateModuleContent,
+  parseSlideManagerStateModule,
   validateSlideManagerState
 } from './src/data/slideManagerStateUtils.js'
-import { validateSlides, writeSlideArtifacts } from './scripts/lib/slideArtifacts.mjs'
+import { parseSlidesModuleSource } from './src/data/slidesModuleParser.js'
 
 const runExecFile = promisify(execFile)
 const rootDir = process.cwd()
@@ -45,36 +46,46 @@ const runGit = async (args) => {
   return runExecFile('git', args, { cwd: rootDir })
 }
 
-const readSlidesFromDisk = async (slidesSourcePath) => {
-  const source = await fs.readFile(slidesSourcePath, 'utf8')
+const readSlidesFromDisk = async (slidesSourcePath) => (
+  parseSlidesModuleSource(await fs.readFile(slidesSourcePath, 'utf8'))
+)
+
+// The id GitHub gives a file's contents. The published slide library sends these
+// with a save so the server can tell when the deck changed after the page loaded.
+const gitBlobSha = (relativePath) => {
   try {
-    const context = { globalThis: {} }
-    vm.createContext(context)
-    vm.runInContext(
-      source.replace(/export\s+const\s+slides\s*=\s*/, 'globalThis.__slides = '),
-      context,
-      { timeout: 1000 }
-    )
-
-    if (!Array.isArray(context.globalThis.__slides)) {
-      throw new Error('slides export is not an array')
-    }
-
-    return context.globalThis.__slides
+    const content = readFileSync(path.join(rootDir, relativePath))
+    return createHash('sha1').update(`blob ${content.length}\0`).update(content).digest('hex')
   } catch {
-    throw new Error('Could not parse src/data/slides.js — expected `export const slides = [...]`')
+    return ''
   }
 }
 
-const saveSlidesLocally = async (incomingSlides) => {
+const saveSlidesLocally = async (incomingSlides, { views, deletedViewIds } = {}) => {
   const slidesSourcePath = path.join(rootDir, 'src/data/slides.js')
   const slideManagerStatePath = path.join(rootDir, 'src/data/slideManagerState.js')
 
   // Re-read slide content from disk and persist only manager-owned state. This
   // prevents a stale panel snapshot from reverting code-side slide edits.
   const diskSlides = await readSlidesFromDisk(slidesSourcePath)
-  const nextState = buildSlideManagerStateFromSlides(diskSlides, incomingSlides)
-  const stateErrors = validateSlideManagerState(diskSlides, nextState, { allowedAudiences: AUDIENCE_TYPES })
+  let currentState
+  try {
+    currentState = parseSlideManagerStateModule(await fs.readFile(slideManagerStatePath, 'utf8'))
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error
+  }
+
+  const { state: nextState, errors: viewErrors } = buildPublishedSlideManagerState({
+    baseSlides: diskSlides,
+    currentState,
+    incomingSlides,
+    views,
+    deletedViewIds
+  })
+  const stateErrors = [...new Set([
+    ...viewErrors,
+    ...validateSlideManagerState(diskSlides, nextState, { allowedAudiences: BUILT_IN_AUDIENCE_TYPES })
+  ])]
 
   if (stateErrors.length > 0) {
     const error = new Error('Slide manager state validation failed')
@@ -82,17 +93,28 @@ const saveSlidesLocally = async (incomingSlides) => {
     throw error
   }
 
-  const mergedSlides = applySlideManagerState(diskSlides, nextState)
-  const errors = await validateSlides(mergedSlides, { rootDir })
-
-  if (errors.length > 0) {
-    const error = new Error('Slide validation failed')
-    error.validationErrors = errors
-    throw error
+  // slides.js was read as text (its imports are stubbed), so the full check and
+  // the generated files come from the deck check, which loads the real modules.
+  // If that check fails, the previous state file is put back.
+  let previousContent = null
+  try {
+    previousContent = await fs.readFile(slideManagerStatePath, 'utf8')
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error
   }
 
   await fs.writeFile(slideManagerStatePath, createSlideManagerStateModuleContent(nextState), 'utf8')
-  await writeSlideArtifacts(rootDir, mergedSlides)
+
+  try {
+    await runExecFile(process.execPath, ['scripts/sync-slide-artifacts.mjs'], { cwd: rootDir })
+  } catch (checkError) {
+    if (previousContent === null) await fs.rm(slideManagerStatePath, { force: true })
+    else await fs.writeFile(slideManagerStatePath, previousContent, 'utf8')
+
+    const error = new Error('Slide validation failed')
+    error.validationErrors = [String(checkError.stderr || checkError.stdout || checkError.message).trim()]
+    throw error
+  }
 }
 
 const commitAndPushSlides = async () => {
@@ -135,14 +157,21 @@ const localSlideApiPlugin = () => ({
       }
 
       try {
-        const { slides, pushToGitHub = false } = await readJsonBody(req)
+        const { slides, views, deletedViewIds, pushToGitHub = false } = await readJsonBody(req)
 
-        if (!Array.isArray(slides)) {
+        // `slides` is left out when only views made in the library changed, so
+        // the saved file changes by just those views.
+        if (slides !== undefined && !Array.isArray(slides)) {
           sendJson(res, 400, { error: 'Invalid slides data' })
           return
         }
 
-        await saveSlidesLocally(slides)
+        if (slides === undefined && views === undefined && deletedViewIds === undefined) {
+          sendJson(res, 400, { error: 'Nothing to save' })
+          return
+        }
+
+        await saveSlidesLocally(slides, { views, deletedViewIds })
 
         if (!pushToGitHub) {
           sendJson(res, 200, {
@@ -182,6 +211,10 @@ const localSlideApiPlugin = () => ({
 export default defineConfig({
   plugins: [react(), localSlideApiPlugin()],
   base: '/',
+  define: {
+    'import.meta.env.DECK_SLIDES_SHA': JSON.stringify(gitBlobSha('src/data/slides.js')),
+    'import.meta.env.DECK_STATE_SHA': JSON.stringify(gitBlobSha('src/data/slideManagerState.js')),
+  },
   optimizeDeps: {
     exclude: ['jspdf'],
   },

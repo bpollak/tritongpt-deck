@@ -5,13 +5,13 @@ import Slide from './components/Slide';
 import './ChancellorPresentation.css';
 import TranscriptionOverlay from './components/TranscriptionOverlay';
 import { slides as defaultSlides } from './data/slideDeck';
-import { applyAudienceOverrides, isSlideVisibleForAudience, normalizeAudienceType } from './data/audiences';
+import { applyAudienceOverrides, getAudienceSlides, normalizeAudienceType } from './data/audiences';
 import { findSlideIndexByPermalink, getSlidePermalinkValue } from './data/slidePermalinks';
-import { LOCAL_SLIDE_PREVIEW_EVENT, LOCAL_SLIDE_PREVIEW_KEY, isLocalPreviewHost, readLocalSlidePreview } from './utils/localSlidePreview';
+import { LOCAL_SLIDE_PREVIEW_EVENT, LOCAL_SLIDE_PREVIEW_KEY, LOCAL_VIEW_PREVIEW_KEY, isLocalPreviewHost, readLocalSlidePreview, syncLocalViewPreview } from './utils/localSlidePreview';
 
 // Utility function to filter slides based on audience
 const filterSlidesByAudience = (slides, audienceType) => {
-  return slides.filter((slide) => isSlideVisibleForAudience(slide, audienceType));
+  return getAudienceSlides(slides, audienceType);
 };
 
 const getSlideRefFromHash = () => {
@@ -116,12 +116,13 @@ const Presentation = () => {
     if (!isLocalPreviewHost()) return;
 
     const syncSlidesFromLocalPreview = () => {
+      syncLocalViewPreview();
       const previewSlides = readLocalSlidePreview(defaultSlides);
       setSlidesData(previewSlides || defaultSlides);
     };
 
     const handleStorage = (event) => {
-      if (event.key && event.key !== LOCAL_SLIDE_PREVIEW_KEY) return;
+      if (event.key && event.key !== LOCAL_SLIDE_PREVIEW_KEY && event.key !== LOCAL_VIEW_PREVIEW_KEY) return;
       syncSlidesFromLocalPreview();
     };
 
