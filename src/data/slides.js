@@ -1871,15 +1871,15 @@ export const slides = [
       },
       {
         "heading": "AI-Powered OCR",
-        "text": "Extracts data from diverse transcript formats — scanned, stained, or distorted — and matches documents to the correct student record. Processes ~225 transcripts per hour at 98%+ accuracy, continually improving as more transcripts are fed through the system."
+        "text": "Reads transcripts in any format — scanned, stained, or distorted — and matches each one to the correct student record."
       },
       {
         "heading": "Phased Trust-Building",
-        "text": "Year 1: career staff monitor AI outputs with a reduced temp and student workforce. Year 2: confidence-score thresholds auto-approve high-certainty matches, further reducing oversight."
+        "text": "Year 1: career staff review AI matches with a smaller temporary workforce. Year 2: high-confidence matches are approved automatically."
       },
       {
         "heading": "Validation Roadmap",
-        "text": "Subsequent sprints address self-reported discrepancies, admissions requirements, and course transferability, with each phase measured for quality, throughput, and staff capacity returned to higher-value work."
+        "text": "Next phases cover self-reported discrepancies, admissions requirements, and course transferability, each measured for quality and staff time returned."
       }
     ],
     "claimNote": "Source: Enrollment Management operating baseline and pilot benchmark · 60K annual volume; 225/hour and 98%+ are pilot results · reviewed Jul 2026",
@@ -2234,8 +2234,7 @@ export const slides = [
           "metric": "173M",
           "metricLabel": "API request records, Jan–Nov 2026"
         }
-      ],
-      "footnote": "Each program has its own slides following this one."
+      ]
     },
     "claimNote": "Sources: Harness telemetry; Class Planner analytics; gateway report (updated Dec 2, 2026); ucsd.edu/about.",
     "audiences": [
@@ -5441,11 +5440,11 @@ export const slides = [
       },
       {
         "heading": "Real Research Data",
-        "text": "Profiles are seeded from Employee Activity Hub and enriched from public academic sources (currently NIH RePORTER, NSF Awards, PubMed, ORCID, Semantic Scholar.) Data is refreshed weekly to reflect current work."
+        "text": "Profiles start from Employee Activity Hub and are enriched weekly from public sources: NIH RePORTER, NSF Awards, PubMed, ORCID, and Semantic Scholar."
       },
       {
         "heading": "Surface the Right Expertise",
-        "text": "Helps research operations and leadership identify relevant expertise across schools, whether the starting point is a federal solicitation, an industry inquiry, or an internal question."
+        "text": "Finds relevant expertise across schools, starting from a federal solicitation, an industry inquiry, or an internal question."
       },
       {
         "heading": "Built to Grow",

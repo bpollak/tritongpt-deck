@@ -4,18 +4,18 @@ test('focused navigation buttons and slide links retain normal keyboard activati
   await page.goto('/?audience=all', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveURL(/#slide=the-ai-enabled-university$/);
   await page.getByRole('button', { name: 'Next slide', exact: true }).click();
-  await expect(page).toHaveURL(/#slide=ai-strategy-and-engagement$/);
+  await expect(page).toHaveURL(/#slide=uc-san-diego$/);
   await page.getByRole('button', { name: 'Previous slide', exact: true }).focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#slide=the-ai-enabled-university$/);
   await page.getByRole('button', { name: 'Next slide', exact: true }).focus();
   await page.keyboard.press('Space');
-  await expect(page).toHaveURL(/#slide=ai-strategy-and-engagement$/);
+  await expect(page).toHaveURL(/#slide=uc-san-diego$/);
   // A prior click or key activation may leave the navigation button focused.
   await page.keyboard.press('ArrowRight');
-  await expect(page).toHaveURL(/#slide=uc-san-diego$/);
+  await expect(page).toHaveURL(/#slide=triton-ai-website$/);
   await page.goBack();
-  await expect(page).toHaveURL(/#slide=ai-strategy-and-engagement$/);
+  await expect(page).toHaveURL(/#slide=uc-san-diego$/);
 });
 
 test('invalid and missing audience links preserve the requested slide without showing a deck', async ({ page }) => {

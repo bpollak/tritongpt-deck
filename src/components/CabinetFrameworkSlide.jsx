@@ -11,6 +11,17 @@ const chipOf = (chip) => (typeof chip === 'string' ? { label: chip } : chip);
 import CabinetCanvas from './CabinetCanvas';
 import CabinetFigure from './CabinetFigure';
 
+// Long outlines get the compact row spacing so the last row clears the footer and
+// the slide controls: five or more rows, four long rows, or three long cited rows.
+const OUTLINE_TEXT_LIMIT = 340;
+const needsCompactOutline = (slide) => {
+  if (!Array.isArray(slide.content) || slide.columns || slide.impactTable) return false;
+  const rows = slide.content.length;
+  const chars = slide.content.reduce((total, item) => total + (item.text?.length || 0), 0);
+  const cited = Boolean(slide.sources?.length || slide.sourceNote);
+  return rows >= 5 || (rows >= 4 && chars > OUTLINE_TEXT_LIMIT) || (rows >= 3 && cited && chars > OUTLINE_TEXT_LIMIT);
+};
+
 // Authoring placeholders use no old footage. Once a recording is approved, set
 // type to "video" and add videoSrc/poster/captionsSrc to use the existing player.
 export default function CabinetFrameworkSlide({ slide, staticPreview = false }) {
@@ -26,7 +37,7 @@ export default function CabinetFrameworkSlide({ slide, staticPreview = false }) 
         </section>
       </CabinetCanvas>
     ) :
-    <CabinetCanvas className="cabinet-framework-canvas" section={slide.section} ask={slide.ask}><section className={`cabinet-framework-slide${slide.sources?.length || slide.sourceNote ? ' cabinet-framework-slide--cited' : ''}${slide.compact ? ' cabinet-framework-slide--compact' : ''}`} aria-label={slide.title}>
+    <CabinetCanvas className="cabinet-framework-canvas" section={slide.section} ask={slide.ask}><section className={`cabinet-framework-slide${slide.sources?.length || slide.sourceNote ? ' cabinet-framework-slide--cited' : ''}${slide.compact || needsCompactOutline(slide) ? ' cabinet-framework-slide--compact' : ''}`} aria-label={slide.title}>
       <h1>{slide.title}</h1>
       {isDemo ? (
         <div className="cabinet-framework-demo">

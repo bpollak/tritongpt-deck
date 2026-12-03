@@ -14,6 +14,7 @@ import EmbeddedVideo from './EmbeddedVideo';
 import CabinetDemoIntro from './CabinetDemoIntro';
 import CabinetHarnessAround from './CabinetHarnessAround';
 import HarnessReleaseCatalog from './HarnessReleaseCatalog';
+import DeckFitCanvas from './DeckFitCanvas';
 import { Target, Database, Cpu, Blocks, GraduationCap, Building2, FileText, FileCheck, DollarSign, Shield, ShieldCheck, BookOpen, Code, Presentation, Globe, FileEdit, FolderOpen, TrendingUp, TrendingDown, ClipboardCheck, Search, Heart, Calendar, GitBranch, Network, Grid3x3, ArrowDown, ArrowRight, Brain, RefreshCw, ArrowRightLeft, CheckCircle, Monitor, User, Users, Award, Server, Layers, Wallet, Share2, Star, FlaskConical, Lightbulb, Landmark, Scale, Headphones, Hammer, Zap, Rocket, BarChart3, AlertTriangle, Handshake } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 
@@ -130,7 +131,7 @@ const DeckVideoPlayer = ({ slide, staticPreview }) => {
         </a>
       )}
       {demoBadge && (
-        <div className="absolute left-5 top-5 max-w-[78vw] rounded-lg border border-white/15 bg-black/55 px-4 py-2.5 text-white shadow-lg backdrop-blur-sm">
+        <div className="absolute left-5 top-5 max-w-[78cqw] rounded-lg border border-white/15 bg-black/55 px-4 py-2.5 text-white shadow-lg backdrop-blur-sm">
           <div className="text-[12px] font-black uppercase tracking-[0.2em] text-white/65">Demo</div>
           <div className="mt-0.5 text-sm font-black tracking-wide sm:text-base">
             {slide.demoLabel || slide.title || slide.managerLabel}
@@ -270,7 +271,7 @@ const useMediaMatch = (query) => {
   return match;
 };
 
-const Slide = ({ slide, staticPreview = false }) => {
+const SlideContent = ({ slide, staticPreview = false }) => {
   const snapshotQuery = !staticPreview && slide?.mobileSnapshot ? (slide.mobileSnapshotMedia || MOBILE_SNAPSHOT_MEDIA) : null;
   const showSnapshot = useMediaMatch(snapshotQuery);
   if (slide?.layout === 'smt-work') return <SmtWorkSlide slide={slide} />;
@@ -472,24 +473,24 @@ const Slide = ({ slide, staticPreview = false }) => {
         <motion.div
           animate={{ scale: [1, 1.2, 1], opacity: [0.25, 0.4, 0.25], x: [0, 30, 0], y: [0, -20, 0] }}
           transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[-15%] left-[-10%] w-[65vw] h-[65vw] bg-ucsd-blue rounded-full blur-[130px] mix-blend-screen opacity-30"
+          className="absolute top-[-15%] left-[-10%] w-[65cqw] h-[65cqw] bg-ucsd-blue rounded-full blur-[130px] mix-blend-screen opacity-30"
         />
         <motion.div
           animate={{ scale: [1, 1.15, 1], opacity: [0.2, 0.35, 0.2], x: [0, -25, 0], y: [0, 30, 0] }}
           transition={{ duration: 22, repeat: Infinity, ease: "easeInOut", delay: 3 }}
-          className="absolute bottom-[-10%] right-[-15%] w-[55vw] h-[55vw] bg-ucsd-gold rounded-full blur-[150px] mix-blend-screen opacity-25"
+          className="absolute bottom-[-10%] right-[-15%] w-[55cqw] h-[55cqw] bg-ucsd-gold rounded-full blur-[150px] mix-blend-screen opacity-25"
         />
 
         {/* Animated accent circles */}
         <motion.div
           animate={{ rotate: [0, 360] }}
           transition={{ duration: 100, repeat: Infinity, ease: "linear" }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75vw] h-[75vw] border border-ucsd-gold/10 rounded-full"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75cqw] h-[75cqw] border border-ucsd-gold/10 rounded-full"
         />
         <motion.div
           animate={{ rotate: [360, 0] }}
           transition={{ duration: 80, repeat: Infinity, ease: "linear" }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85vw] h-[85vw] border border-ucsd-sky/8 rounded-full"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85cqw] h-[85cqw] border border-ucsd-sky/8 rounded-full"
         />
 
         {/* Decorative corner accents - hidden on mobile */}
@@ -957,8 +958,8 @@ const Slide = ({ slide, staticPreview = false }) => {
     return (
       <div className="w-full h-full relative overflow-hidden flex flex-col items-center justify-center px-4 sm:px-8" style={{ backgroundColor: '#F5F0E6' }}>
         {/* Decorative background shapes */}
-        <div className="absolute top-[-8%] left-[-5%] w-[30vw] h-[30vw] rounded-full bg-ucsd-gold/8 blur-[60px]" />
-        <div className="absolute bottom-[-10%] right-[-5%] w-[25vw] h-[25vw] rounded-full bg-ucsd-blue/8 blur-[60px]" />
+        <div className="absolute top-[-8%] left-[-5%] w-[30cqw] h-[30cqw] rounded-full bg-ucsd-gold/8 blur-[60px]" />
+        <div className="absolute bottom-[-10%] right-[-5%] w-[25cqw] h-[25cqw] rounded-full bg-ucsd-blue/8 blur-[60px]" />
 
         {/* Title */}
         <motion.div
@@ -998,7 +999,7 @@ const Slide = ({ slide, staticPreview = false }) => {
           </motion.div>
         )}
 
-        <div className="absolute bottom-1 right-2 sm:bottom-6 sm:right-8 text-ucsd-navy/20 text-[12px] sm:text-xs font-bold tracking-widest z-20">UC SAN DIEGO | {slide.id}</div>
+        <div className="absolute bottom-1 right-2 sm:bottom-6 sm:right-8 text-ucsd-navy/20 text-[12px] sm:text-xs font-bold tracking-widest z-20">UC SAN DIEGO</div>
       </div>
     );
   }
@@ -1020,8 +1021,8 @@ const Slide = ({ slide, staticPreview = false }) => {
     return (
       <div className="w-full h-full relative overflow-hidden flex flex-col px-6 sm:px-12 md:px-20 py-6 sm:py-10" style={{ backgroundColor: '#F5F0E6' }}>
         {/* Decorative elements */}
-        <div className="absolute top-[-5%] right-[-3%] w-[20vw] h-[20vw] rounded-full bg-ucsd-blue/6 blur-[50px]" />
-        <div className="absolute bottom-[-8%] left-[-3%] w-[18vw] h-[18vw] rounded-full bg-ucsd-gold/10 blur-[40px]" />
+        <div className="absolute top-[-5%] right-[-3%] w-[20cqw] h-[20cqw] rounded-full bg-ucsd-blue/6 blur-[50px]" />
+        <div className="absolute bottom-[-8%] left-[-3%] w-[18cqw] h-[18cqw] rounded-full bg-ucsd-gold/10 blur-[40px]" />
 
         <div className="max-w-6xl mx-auto w-full flex flex-col h-full justify-center z-10">
           {/* Headline */}
@@ -1067,7 +1068,7 @@ const Slide = ({ slide, staticPreview = false }) => {
           </div>
         </div>
 
-        <div className="absolute bottom-1 right-2 sm:bottom-6 sm:right-8 text-ucsd-navy/20 text-[12px] sm:text-xs font-bold tracking-widest z-20">UC SAN DIEGO | {slide.id}</div>
+        <div className="absolute bottom-1 right-2 sm:bottom-6 sm:right-8 text-ucsd-navy/20 text-[12px] sm:text-xs font-bold tracking-widest z-20">UC SAN DIEGO</div>
       </div>
     );
   }
@@ -1078,8 +1079,8 @@ const Slide = ({ slide, staticPreview = false }) => {
   if (isVennRoles) {
     return (
       <div className="w-full h-full relative overflow-hidden flex flex-col" style={{ backgroundColor: '#F5F0E6' }}>
-        <div className="absolute top-[-5%] left-[30%] w-[20vw] h-[20vw] rounded-full bg-ucsd-blue/8 blur-[60px]" />
-        <div className="absolute bottom-[-5%] right-[30%] w-[20vw] h-[20vw] rounded-full bg-ucsd-gold/8 blur-[60px]" />
+        <div className="absolute top-[-5%] left-[30%] w-[20cqw] h-[20cqw] rounded-full bg-ucsd-blue/8 blur-[60px]" />
+        <div className="absolute bottom-[-5%] right-[30%] w-[20cqw] h-[20cqw] rounded-full bg-ucsd-gold/8 blur-[60px]" />
 
         {/* Title */}
         <motion.div
@@ -1179,7 +1180,7 @@ const Slide = ({ slide, staticPreview = false }) => {
           </div>
         </div>
 
-        <div className="absolute bottom-1 right-2 sm:bottom-6 sm:right-8 text-ucsd-navy/20 text-[12px] sm:text-xs font-bold tracking-widest z-40">UC SAN DIEGO | {slide.id}</div>
+        <div className="absolute bottom-1 right-2 sm:bottom-6 sm:right-8 text-ucsd-navy/20 text-[12px] sm:text-xs font-bold tracking-widest z-40">UC SAN DIEGO</div>
       </div>
     );
   }
@@ -1190,7 +1191,7 @@ const Slide = ({ slide, staticPreview = false }) => {
     return (
       <div className="w-full h-full relative overflow-hidden flex flex-col" style={{ backgroundColor: '#F5F0E6' }}>
         {/* Decorative */}
-        <div className="absolute top-[-5%] left-[45%] w-[15vw] h-[15vw] rounded-full bg-ucsd-gold/10 blur-[40px]" />
+        <div className="absolute top-[-5%] left-[45%] w-[15cqw] h-[15cqw] rounded-full bg-ucsd-gold/10 blur-[40px]" />
 
         {/* Title area */}
         <motion.div
@@ -1298,7 +1299,7 @@ const Slide = ({ slide, staticPreview = false }) => {
           </motion.div>
         )}
 
-        <div className="absolute bottom-1 right-2 sm:bottom-6 sm:right-8 text-ucsd-navy/20 text-[12px] sm:text-xs font-bold tracking-widest z-40">UC SAN DIEGO | {slide.id}</div>
+        <div className="absolute bottom-1 right-2 sm:bottom-6 sm:right-8 text-ucsd-navy/20 text-[12px] sm:text-xs font-bold tracking-widest z-40">UC SAN DIEGO</div>
       </div>
     );
   }
@@ -1591,8 +1592,8 @@ const Slide = ({ slide, staticPreview = false }) => {
     return (
       <div className="slide-dashboard w-full h-full relative overflow-hidden flex flex-col" style={{ backgroundColor: slide.backgroundColor || '#F5F0E6' }}>
         {/* Decorative blurs */}
-        <div className="absolute top-[-8%] right-[-5%] w-[20vw] h-[20vw] rounded-full bg-ucsd-blue/5 blur-[60px]" />
-        <div className="absolute bottom-[-5%] left-[-3%] w-[15vw] h-[15vw] rounded-full bg-ucsd-gold/8 blur-[50px]" />
+        <div className="absolute top-[-8%] right-[-5%] w-[20cqw] h-[20cqw] rounded-full bg-ucsd-blue/5 blur-[60px]" />
+        <div className="absolute bottom-[-5%] left-[-3%] w-[15cqw] h-[15cqw] rounded-full bg-ucsd-gold/8 blur-[50px]" />
 
         {/* Title */}
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
@@ -1609,7 +1610,7 @@ const Slide = ({ slide, staticPreview = false }) => {
           })}
         </div>
 
-        <div className="absolute bottom-1 right-2 sm:bottom-6 sm:right-8 text-ucsd-navy/20 text-[12px] sm:text-xs font-bold tracking-widest z-40">UC SAN DIEGO | {slide.id}</div>
+        <div className="absolute bottom-1 right-2 sm:bottom-6 sm:right-8 text-ucsd-navy/20 text-[12px] sm:text-xs font-bold tracking-widest z-40">UC SAN DIEGO</div>
       </div>
     );
   }
@@ -1623,7 +1624,7 @@ const Slide = ({ slide, staticPreview = false }) => {
         className={clsx(
           "font-bold mb-4 sm:mb-6",
           isTitle ? "text-2xl sm:text-4xl md:text-6xl" : "text-xl sm:text-3xl md:text-5xl",
-          (!isEcosystem && !isPlatformArchitecture && !isPlatformLayers && !isPlatformSimple && !isSolution && !isSolutionVideo && !isCaseStudyHero && !isAssistantCategories && !isKeyTakeaways && !isProgramSummary && !isProjectRoster && !isAgentDevStrategy && !isRoadmap && !isProblemStatement && !isContractReviewChallenge && !isFeatureGrid && !isComparisonTable && !isCompoundArchitecture && !isInfrastructureStack && !isTimelineEvolution && !isCampusMetrics && !isApiGateway && !isHostingPipeline && !isIntakeFunnel && !isInnovationFlywheel && !isFlywheelCaseStudy && !isOriginStory) && "border-b-4 border-ucsd-gold pb-3 inline-block self-start",
+          (!isEcosystem && !isPlatformArchitecture && !isPlatformLayers && !isPlatformSimple && !isSolution && !isSolutionVideo && !isCaseStudyHero && !isAssistantCategories && !isKeyTakeaways && !isProgramSummary && !isProjectRoster && !isAgentDevStrategy && !isRoadmap && !isProblemStatement && !isContractReviewChallenge && !isFeatureGrid && !isComparisonTable && !isCompoundArchitecture && !isInfrastructureStack && !isTimelineEvolution && !isCampusMetrics && !isApiGateway && !isHostingPipeline && !isIntakeFunnel && !isInnovationFlywheel && !isFlywheelCaseStudy && !isOriginStory && !isDsmlpFoundation && !isDsmlpTritonAIBoundary) && "border-b-4 border-ucsd-gold pb-3 inline-block self-start",
           (isSolution || isSolutionVideo || isCaseStudyHero || isAssistantCategories || isKeyTakeaways || isProgramSummary || isProjectRoster || isAgentDevStrategy || isRoadmap || isProblemStatement || isContractReviewChallenge || isPlatformArchitecture || isPlatformLayers || isPlatformSimple || isComparisonTable || isCompoundArchitecture || isTimelineEvolution || isCampusMetrics) && "text-center w-full",
           (isEcosystem || isPlatformArchitecture || isPlatformLayers || isPlatformSimple || isCompoundArchitecture || isInfrastructureStack || isApiGateway || isDsmlpFoundation || isDsmlpTritonAIBoundary || isHostingPipeline || isIntakeFunnel || isInnovationFlywheel || isFlywheelCaseStudy || isOriginStory) && "hidden",
           isAgentWorkflow && "text-center text-2xl sm:text-3xl md:text-4xl !mb-1 w-full",
@@ -1955,7 +1956,7 @@ const Slide = ({ slide, staticPreview = false }) => {
                   <div className="absolute -inset-1 bg-gradient-to-br from-ucsd-navy/5 to-ucsd-blue/5 rounded-2xl blur-sm" />
                   {slide.videoSrc ? (
                     isIphoneFramed ? (
-                      <div className="relative h-[min(70vh,700px)] aspect-[1206/2622] rounded-[2rem] bg-slate-950 px-[6px] py-[7px] shadow-[0_24px_46px_rgba(15,23,42,0.22),inset_0_0_0_1px_rgba(255,255,255,0.18)] ring-1 ring-slate-950/20">
+                      <div className="relative h-[min(70cqh,700px)] aspect-[1206/2622] rounded-[2rem] bg-slate-950 px-[6px] py-[7px] shadow-[0_24px_46px_rgba(15,23,42,0.22),inset_0_0_0_1px_rgba(255,255,255,0.18)] ring-1 ring-slate-950/20">
                         <div className="absolute -left-[4px] top-[17%] h-10 w-[4px] rounded-l-full bg-slate-800 shadow-sm" />
                         <div className="absolute -left-[4px] top-[27%] h-14 w-[4px] rounded-l-full bg-slate-800 shadow-sm" />
                         <div className="absolute -right-[4px] top-[23%] h-20 w-[4px] rounded-r-full bg-slate-800 shadow-sm" />
@@ -1979,7 +1980,7 @@ const Slide = ({ slide, staticPreview = false }) => {
                         poster={slide.poster}
                         label={slide.demoLabel || slide.title || 'Slide video'}
                         className="relative w-full rounded-2xl shadow-lg ring-1 ring-black/5"
-                        videoClassName="block w-full h-auto max-h-[56vh] object-contain"
+                        videoClassName="block w-full h-auto max-h-[56cqh] object-contain"
                         loop={slide.videoLoop !== false}
                         playbackRate={slide.videoPlaybackRate || 1}
                       />
@@ -1990,7 +1991,7 @@ const Slide = ({ slide, staticPreview = false }) => {
                       alt={slide.title}
                       className={clsx(
                         "relative w-full h-auto rounded-2xl shadow-lg ring-1 ring-black/5",
-                        isSolutionVideo ? "max-h-[56vh] object-contain" : "max-h-[52vh] object-cover object-top"
+                        isSolutionVideo ? "max-h-[56cqh] object-contain" : "max-h-[52cqh] object-cover object-top"
                       )}
                     />
                   )}
@@ -2074,7 +2075,7 @@ const Slide = ({ slide, staticPreview = false }) => {
                       </h3>
                       <p className={clsx(
                         "text-slate-700 font-medium",
-                        isSolutionVideo ? "text-[17px] leading-tight sm:text-xl" : "text-xs leading-snug sm:text-base"
+                        isSolutionVideo ? "text-[15px] leading-snug sm:text-[17px]" : "text-xs leading-snug sm:text-base"
                       )}>
                         {item.text}
                       </p>
@@ -4282,7 +4283,7 @@ const Slide = ({ slide, staticPreview = false }) => {
       })()}
 
       {isAgentWorkflow && (
-        <div className="relative w-full h-full flex flex-col items-center justify-start px-2 sm:px-3 pt-0 pb-0 max-w-[1900px] mx-auto">
+        <div className={clsx("relative w-full h-full flex flex-col items-center justify-start px-2 sm:px-3 pt-0 pb-0 max-w-[1900px] mx-auto", slide.claimNote && "lg:pb-16")}>
           {/* Main Layout: Stacked on mobile, 3-column grid on desktop */}
           <div className="relative w-full h-full max-w-[1700px] flex flex-col lg:grid lg:grid-cols-3 lg:items-stretch gap-2 lg:gap-5">
 
@@ -4541,7 +4542,7 @@ const Slide = ({ slide, staticPreview = false }) => {
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.15 + index * 0.16, duration: 0.45 }}
-                        className={clsx("relative overflow-hidden bg-white px-3.5 py-4 sm:p-5 shadow-md border border-slate-200", index === 1 && "bg-[#182B49] text-white border-[#182B49]")}
+                        className={clsx("relative overflow-hidden px-3.5 py-4 sm:p-5 shadow-md border", index === 1 ? "bg-[#182B49] text-white border-[#182B49]" : "bg-white border-slate-200")}
                       >
                         <div className="absolute inset-x-0 top-0 h-[5px]" style={{ backgroundColor: layer.color }} />
                         <div className="flex items-center gap-3">
@@ -6038,7 +6039,7 @@ const Slide = ({ slide, staticPreview = false }) => {
                   ))}
                 </div>
               </div>
-              <svg viewBox={`0 0 ${vbWidth} ${vbHeight}`} className="w-full" style={{ maxHeight: narrow ? '62vh' : '56vh' }} preserveAspectRatio="xMidYMid meet">
+              <svg viewBox={`0 0 ${vbWidth} ${vbHeight}`} className="w-full" style={{ maxHeight: narrow ? '62cqh' : '56cqh' }} preserveAspectRatio="xMidYMid meet">
                 {/* Gridlines and y ticks (square-root scale, labels show actual counts) */}
                 {cd.yTicks.map((t) => (
                   <g key={`y-${t}`}>
@@ -6886,12 +6887,12 @@ const Slide = ({ slide, staticPreview = false }) => {
         <motion.div
           animate={{ opacity: [0.08, 0.15, 0.08], scale: [1, 1.1, 1] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[-10%] right-[-5%] w-[50vw] h-[50vw] bg-ucsd-blue rounded-full blur-[160px] z-[2] pointer-events-none"
+          className="absolute top-[-10%] right-[-5%] w-[50cqw] h-[50cqw] bg-ucsd-blue rounded-full blur-[160px] z-[2] pointer-events-none"
         />
         <motion.div
           animate={{ opacity: [0.05, 0.1, 0.05], scale: [1, 1.15, 1] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute bottom-[-15%] left-[-10%] w-[40vw] h-[40vw] bg-ucsd-gold rounded-full blur-[140px] z-[2] pointer-events-none"
+          className="absolute bottom-[-15%] left-[-10%] w-[40cqw] h-[40cqw] bg-ucsd-gold rounded-full blur-[140px] z-[2] pointer-events-none"
         />
 
         {/* ── Content layer ── */}
@@ -7042,7 +7043,7 @@ const Slide = ({ slide, staticPreview = false }) => {
         </div>
 
         {/* ── Footer ── */}
-        <div className="absolute bottom-4 right-6 sm:bottom-6 sm:right-8 text-white/20 text-xs font-bold tracking-widest z-20">UC SAN DIEGO | {slide.id}</div>
+        <div className="absolute bottom-4 right-6 sm:bottom-6 sm:right-8 text-white/20 text-xs font-bold tracking-widest z-20">UC SAN DIEGO</div>
       </div>
     );
   }
@@ -7081,7 +7082,7 @@ const Slide = ({ slide, staticPreview = false }) => {
           <div className="absolute inset-0 bg-white/75 z-0 backdrop-blur-[2px]" />
         </>
       )}
-      {isDark && <div className="absolute top-0 right-0 w-[40vw] h-[40vw] bg-ucsd-blue/10 rounded-full blur-[100px] -mr-[10vw] -mt-[10vw] pointer-events-none" />}
+      {isDark && <div className="absolute top-0 right-0 w-[40cqw] h-[40cqw] bg-ucsd-blue/10 rounded-full blur-[100px] -mr-[10cqw] -mt-[10cqw] pointer-events-none" />}
       <div className={clsx("slide-content-frame flex-1 w-full h-full z-10 flex flex-col", isTimelineEvolution ? "justify-start" : "justify-center")}>
         {hasImage ? (
           <div className={clsx("h-full items-center gap-8", isGraphicHeavy ? "grid grid-cols-1 lg:grid-cols-12" : "flex flex-col md:flex-row")}>
@@ -7089,7 +7090,7 @@ const Slide = ({ slide, staticPreview = false }) => {
               {renderContent()}
             </div>
             <div className={clsx("h-full flex items-center justify-center p-4", isGraphicHeavy ? "lg:col-span-8 order-1 lg:order-2 bg-gray-50/50 rounded-xl" : "flex-1")}>
-              <motion.img initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3, duration: 0.5 }} src={slide.imageSrc} alt="Slide visual" className={clsx("object-contain rounded-lg shadow-xl bg-white", isGraphicHeavy ? "max-h-[85vh] w-full" : "max-h-[80vh] max-w-full")} />
+              <motion.img initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3, duration: 0.5 }} src={slide.imageSrc} alt="Slide visual" className={clsx("object-contain rounded-lg shadow-xl bg-white", isGraphicHeavy ? "max-h-[85cqh] w-full" : "max-h-[80cqh] max-w-full")} />
             </div>
           </div>
         ) : (
@@ -7098,9 +7099,52 @@ const Slide = ({ slide, staticPreview = false }) => {
           </div>
         )}
       </div>
-      <div className="absolute bottom-1 right-2 hidden sm:block sm:bottom-6 sm:right-8 text-ucsd-navy/20 sm:text-ucsd-navy/30 text-[12px] sm:text-xs font-bold tracking-widest z-20">UC SAN DIEGO | {slide.id}</div>
+      <div className="absolute bottom-1 right-2 hidden sm:block sm:bottom-6 sm:right-8 text-ucsd-navy/20 sm:text-ucsd-navy/30 text-[12px] sm:text-xs font-bold tracking-widest z-20">UC SAN DIEGO</div>
     </div>
   );
+};
+
+// Layouts with their own fitting (the navy framework slides use CabinetCanvas,
+// SMT work slides and full-bleed videos size themselves). Everything else renders
+// on the shared slide canvas so it looks the same at every screen size.
+const SELF_FITTING_LAYOUTS = new Set([
+  'smt-work',
+  'cabinet-harness-overview',
+  'cabinet-routing-savings',
+  'cabinet-sovereign-gateway',
+  'cabinet-product-gateway',
+  'cabinet-cash-receipts',
+  'cabinet-demo',
+  'cabinet-outline',
+  'cabinet-harness-around',
+  'harness-release-catalog',
+  'cabinet-website-visual'
+]);
+// Diagram slides are fixed compositions with no phone layout of their own.
+const ALWAYS_CANVAS_LAYOUTS = new Set(['harness-definition', 'cabinet-spread']);
+// The one diagram variant with a phone reading layout keeps it.
+const PHONE_READING_VARIANTS = new Set(['harness-components-framework']);
+// Below this width the authored responsive layouts (phone reading flow) apply.
+const CANVAS_MEDIA = '(min-width: 1024px)';
+const DEFAULT_SLIDE_BACKGROUND = '#F5F0E6';
+
+const getSlideFitMode = (slide, wideScreen) => {
+  if (!slide || slide.type === 'video') return 'native';
+  if (SELF_FITTING_LAYOUTS.has(slide.layout)) return 'native';
+  if (ALWAYS_CANVAS_LAYOUTS.has(slide.layout)) {
+    return wideScreen || !PHONE_READING_VARIANTS.has(slide.variant) ? 'canvas' : 'native';
+  }
+  if (slide.mobileSnapshot && !wideScreen) return 'native';
+  return wideScreen ? 'canvas' : 'native';
+};
+
+const Slide = ({ slide, staticPreview = false }) => {
+  const wideScreen = useMediaMatch(CANVAS_MEDIA);
+  const fitMode = getSlideFitMode(slide, wideScreen);
+  const content = <SlideContent slide={slide} staticPreview={staticPreview} />;
+  if (fitMode !== 'canvas') return content;
+  const background = slide.backgroundColor || (slide.dark ? '#182B49' : DEFAULT_SLIDE_BACKGROUND);
+  return <DeckFitCanvas background={background}>{content}</DeckFitCanvas>;
 };
 
 export default Slide;

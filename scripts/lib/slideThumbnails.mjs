@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 
 const rendererFiles = [
   'src/components/Slide.jsx',
+  'src/components/DeckFitCanvas.jsx',
+  'src/components/DeckFitCanvas.css',
   'src/components/SmtWorkSlide.jsx',
   'src/components/SmtWorkSlide.css',
   'src/components/CabinetSlide.jsx',

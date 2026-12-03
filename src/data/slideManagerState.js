@@ -61,7 +61,6 @@ export const slideManagerState = {
     "cabinet-harness-mobile-demo",
     "cabinet-training-website-demo",
     "the-ai-enabled-university",
-    "ai-strategy-and-engagement",
     "uc-san-diego",
     "triton-ai-website",
     "tritongpt-origin",
@@ -69,22 +68,16 @@ export const slideManagerState = {
     "tritongpt-secure-scalable-ai-platform",
     "tritongpt-initiative",
     "video-media1",
-    "video-screen-recording-1",
-    "video-screen-recording-2",
-    "video-media2",
     "video-media4",
     "video-media3",
     "video-screen-recording-2026-05-27",
-    "video-tritongpt-class-scheduling-agent",
     "class-planner-student-schedule",
     "video-media5",
     "video-media6",
     "scaling-engagement-the-tritongpt-widget",
     "video-tritongpt-mobile-app",
-    "video-media9",
     "ai-driven-search-blink-integration",
     "instructional-ai-socratic-tutor-faculty-assistant",
-    "video-media11",
     "tritongpt-to-tritonai-comparison",
     "uc-san-diego-ai-strategy-2026",
     "administrative-ai-the-efficiency-imperative",
@@ -98,8 +91,6 @@ export const slideManagerState = {
     "tritonai-developer-api-program",
     "video-tritonai-harness-walkthrough",
     "tritonai-harness-capabilities",
-    "tritonai-harness-sessions",
-    "tritonai-harness-prompts",
     "instructional-ai-tutor",
     "instructional-ai-tutor-demo",
     "campus-app-hosting",
@@ -110,16 +101,11 @@ export const slideManagerState = {
     "memory-quality-is-an-operational-service",
     "harness-perf-review-demo",
     "agent-engineering-strategy",
-    "preparing-the-ai-ready-graduate",
     "the-agentic-ai-stack",
     "multi-agent-incident-response-orchestration",
-    "efficiency-ai-vs-opportunity-ai",
-    "ucsd-ai-by-the-numbers",
-    "training-and-outreach",
     "key-takeaways",
     "ai-roadmap-2026",
     "ai-roadmap-2026-q2",
-    "ai-roadmap-2026-q3",
     "tritongpt-adoption-synthesis",
     "class-planner-indexed-comparison",
     "tritongpt-usage-analytics",
@@ -132,11 +118,9 @@ export const slideManagerState = {
     "ai-portfolio-skunkworks",
     "tritonai-collaborations",
     "research-alignment-poc",
-    "ai-engagement-at-scale",
     "cabinet-harness-02-convergence",
     "cabinet-harness-08b-component-framework",
     "cabinet-harness-04b-fixed-architecture",
-    "cabinet-harness-06-already-in-toolbox",
     "cabinet-harness-08c-while-loop",
     "cabinet-harness-09b-context-management",
     "cabinet-harness-08e-tools-hooks-safety",
@@ -245,7 +229,23 @@ export const slideManagerState = {
     "video-harness-api-demo-2026-06-25-842",
     "cabinet-berkeley-quote",
     "cabinet-harness-components-backup",
-    "cabinet-subagents"
+    "cabinet-subagents",
+    "ai-strategy-and-engagement",
+    "efficiency-ai-vs-opportunity-ai",
+    "preparing-the-ai-ready-graduate",
+    "ucsd-ai-by-the-numbers",
+    "training-and-outreach",
+    "ai-engagement-at-scale",
+    "ai-roadmap-2026-q3",
+    "tritonai-harness-sessions",
+    "tritonai-harness-prompts",
+    "cabinet-harness-06-already-in-toolbox",
+    "video-screen-recording-1",
+    "video-screen-recording-2",
+    "video-media2",
+    "video-media9",
+    "video-media11",
+    "video-tritongpt-class-scheduling-agent"
   ],
   "audiences": {
     "cabinet-college-assistant-demo": [
@@ -315,10 +315,6 @@ export const slideManagerState = {
       "conference",
       "regent"
     ],
-    "ai-strategy-and-engagement": [
-      "all",
-      "internal"
-    ],
     "uc-san-diego": [
       "all",
       "executive",
@@ -377,15 +373,6 @@ export const slideManagerState = {
       "regent",
       "LMU"
     ],
-    "video-screen-recording-1": [
-      "all"
-    ],
-    "video-screen-recording-2": [
-      "all"
-    ],
-    "video-media2": [
-      "all"
-    ],
     "video-media4": [
       "all",
       "LMU"
@@ -395,10 +382,6 @@ export const slideManagerState = {
       "LMU"
     ],
     "video-screen-recording-2026-05-27": [
-      "all",
-      "conference"
-    ],
-    "video-tritongpt-class-scheduling-agent": [
       "all",
       "conference"
     ],
@@ -431,9 +414,6 @@ export const slideManagerState = {
       "regent",
       "LMU"
     ],
-    "video-media9": [
-      "all"
-    ],
     "ai-driven-search-blink-integration": [
       "all",
       "public",
@@ -449,9 +429,6 @@ export const slideManagerState = {
       "LMU",
       "conference"
     ],
-    "video-media11": [
-      "all"
-    ],
     "tritongpt-to-tritonai-comparison": [
       "all",
       "technical",
@@ -463,7 +440,6 @@ export const slideManagerState = {
       "LMU"
     ],
     "uc-san-diego-ai-strategy-2026": [
-      "all",
       "executive",
       "internal",
       "public",
@@ -547,25 +523,11 @@ export const slideManagerState = {
       "all",
       "PK"
     ],
-    "tritonai-harness-sessions": [
-      "internal",
-      "technical",
-      "all",
-      "PK",
-      "regent"
-    ],
     "instructional-ai-tutor": [
       "PK"
     ],
     "instructional-ai-tutor-demo": [
       "PK"
-    ],
-    "tritonai-harness-prompts": [
-      "internal",
-      "technical",
-      "all",
-      "PK",
-      "regent"
     ],
     "campus-app-hosting": [
       "all",
@@ -617,9 +579,6 @@ export const slideManagerState = {
       "public",
       "LMU"
     ],
-    "preparing-the-ai-ready-graduate": [
-      "all"
-    ],
     "the-agentic-ai-stack": [
       "all",
       "technical",
@@ -631,16 +590,6 @@ export const slideManagerState = {
     "multi-agent-incident-response-orchestration": [
       "all"
     ],
-    "efficiency-ai-vs-opportunity-ai": [
-      "all"
-    ],
-    "ucsd-ai-by-the-numbers": [
-      "all",
-      "executive"
-    ],
-    "training-and-outreach": [
-      "all"
-    ],
     "key-takeaways": [
       "all",
       "internal",
@@ -649,16 +598,9 @@ export const slideManagerState = {
       "LMU"
     ],
     "ai-roadmap-2026": [
-      "all",
       "internal"
     ],
     "ai-roadmap-2026-q2": [
-      "all",
-      "internal"
-    ],
-    "ai-roadmap-2026-q3": [
-      "all",
-      "executive",
       "internal"
     ],
     "tritongpt-adoption-synthesis": [
@@ -678,7 +620,10 @@ export const slideManagerState = {
     ],
     "tritonai-harness-usage-analytics": [
       "all",
-      "PK"
+      "PK",
+      "internal",
+      "technical",
+      "regent"
     ],
     "tritongpt-user-growth": [
       "all",
@@ -710,11 +655,6 @@ export const slideManagerState = {
     "research-alignment-poc": [
       "all"
     ],
-    "ai-engagement-at-scale": [
-      "all",
-      "executive",
-      "regent"
-    ],
     "cabinet-harness-02-convergence": [
       "all",
       "citizen",
@@ -729,9 +669,6 @@ export const slideManagerState = {
       "all",
       "citizen",
       "LMU"
-    ],
-    "cabinet-harness-06-already-in-toolbox": [
-      "all"
     ],
     "cabinet-harness-08c-while-loop": [
       "all",

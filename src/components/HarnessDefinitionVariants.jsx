@@ -120,7 +120,7 @@ const Marker = ({ children, slide }) => {
   return (
     <motion.div
       {...fade(0.05, -4)}
-      className="absolute left-[4.8vw] top-[4.2vh] text-[15px] uppercase"
+      className="absolute left-[4.8cqw] top-[4.2cqh] text-[15px] uppercase"
       style={{ color: T.coral, fontFamily: T.mono, fontWeight: 600, letterSpacing: '0.26em' }}
     >
       {children}
@@ -161,7 +161,7 @@ const JobSpine = ({ activeKey }) => {
   return (
     <motion.div
       {...fade(0.1, -4)}
-      className="absolute right-[4.8vw] top-[4.0vh] flex items-center gap-2"
+      className="absolute right-[4.8cqw] top-[4.0cqh] flex items-center gap-2"
       style={{ fontFamily: T.mono, fontSize: 13, letterSpacing: '0.2em', fontWeight: 700 }}
     >
       {jobSpineEntries.map((entry, index) => {
@@ -188,9 +188,9 @@ const JobSpine = ({ activeKey }) => {
 
 const Header = ({
   slide,
-  maxWidth = '74vw',
-  titleFontSize = 'clamp(44px, 4.4vw, 70px)',
-  subheadFontSize = 'clamp(18px, 1.35vw, 23px)',
+  maxWidth = '74cqw',
+  titleFontSize = 'clamp(44px, 4.4cqw, 70px)',
+  subheadFontSize = 'clamp(18px, 1.35cqw, 23px)',
   top,
   noWrap = false
 }) => (
@@ -198,7 +198,7 @@ const Header = ({
     <Marker slide={slide}>{slide.marker}</Marker>
     <JobSpine activeKey={slide.hideSpine ? null : slide.spineActive} />
     <div
-      className={`absolute left-[4.8vw] right-[4.8vw] ${top ? '' : isCitizenAudience(slide) ? 'top-[4vh]' : 'top-[8.3vh]'}`}
+      className={`absolute left-[4.8cqw] right-[4.8cqw] ${top ? '' : isCitizenAudience(slide) ? 'top-[4cqh]' : 'top-[8.3cqh]'}`}
       style={{ maxWidth, top }}
     >
       <h1 className="leading-[1.06]" style={{ fontSize: titleFontSize, fontWeight: 520, whiteSpace: noWrap ? 'nowrap' : 'normal' }}>
@@ -214,7 +214,7 @@ const Header = ({
 );
 
 const Content = ({ children, className = '', style }) => (
-  <div className={`absolute left-[4.8vw] right-[4.8vw] top-[31vh] bottom-[12vh] ${className}`} style={style}>
+  <div className={`absolute left-[4.8cqw] right-[4.8cqw] top-[31cqh] bottom-[12cqh] ${className}`} style={style}>
     {children}
   </div>
 );
@@ -504,13 +504,13 @@ const HarnessQuestionVariant = ({ slide }) => {
   return (
   <Shell>
     <Marker slide={slide}>{slide.marker}</Marker>
-    <motion.div {...fade(0.18)} className="absolute left-[4.8vw] top-[4vh] text-[15px] uppercase" style={{ color: T.coral, fontFamily: T.mono, letterSpacing: '0.22em' }}>
+    <motion.div {...fade(0.18)} className="absolute left-[4.8cqw] top-[4cqh] text-[15px] uppercase" style={{ color: T.coral, fontFamily: T.mono, letterSpacing: '0.22em' }}>
       {slide.kicker}
     </motion.div>
     <h1
-      className="absolute left-[4.8vw] right-[4.8vw] top-[9vh]"
+      className="absolute left-[4.8cqw] right-[4.8cqw] top-[9cqh]"
       style={{
-        fontSize: hasLongHeadline ? 'clamp(46px, 5vw, 78px)' : 'clamp(54px, 6.2vw, 100px)',
+        fontSize: hasLongHeadline ? 'clamp(46px, 5cqw, 78px)' : 'clamp(54px, 6.2cqw, 100px)',
         fontWeight: 520,
         lineHeight: hasLongHeadline ? 0.98 : 0.95
       }}
@@ -520,22 +520,22 @@ const HarnessQuestionVariant = ({ slide }) => {
     {slide.topTagline && (
       <motion.div
         {...fade(0.62)}
-        className="absolute left-[4.8vw] right-[4.8vw] italic"
+        className="absolute left-[4.8cqw] right-[4.8cqw] italic"
         style={{
-          top: hasLongHeadline ? '24vh' : '20vh',
+          top: hasLongHeadline ? '24cqh' : '20cqh',
           color: T.coralDark,
           fontFamily: T.serif,
-          fontSize: hasLongHeadline ? 'clamp(22px, 1.9vw, 32px)' : 'clamp(26px, 2.4vw, 40px)',
+          fontSize: hasLongHeadline ? 'clamp(22px, 1.9cqw, 32px)' : 'clamp(26px, 2.4cqw, 40px)',
           lineHeight: 1.18,
           fontWeight: 480,
-          maxWidth: '88vw'
+          maxWidth: '88cqw'
         }}
       >
         {renderTaglineWithMCircle(slide.topTagline)}
       </motion.div>
     )}
     {(slide.contextCards || []).length > 0 && (
-      <div className="absolute left-[4.8vw] right-[4.8vw] grid grid-cols-2 gap-8" style={{ top: hasLongHeadline ? '32vh' : '27vh' }}>
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] grid grid-cols-2 gap-8" style={{ top: hasLongHeadline ? '32cqh' : '27cqh' }}>
         {slide.contextCards.map((card, index) => (
           <Card key={card.title} delay={0.74 + index * 0.1} className="p-7" style={index === 1 ? { background: '#fff8f2', borderColor: T.coralPale } : { background: '#f3f8fa', borderColor: '#cfdde2' }}>
             <div className="flex items-start justify-between gap-4">
@@ -545,7 +545,7 @@ const HarnessQuestionVariant = ({ slide }) => {
                   style={{
                     color: index === 0 ? T.blue : T.coralDark,
                     fontFamily: T.mono,
-                    fontSize: 'clamp(28px, 2.7vw, 44px)',
+                    fontSize: 'clamp(28px, 2.7cqw, 44px)',
                     lineHeight: 1,
                     fontWeight: 800,
                     letterSpacing: '0.04em'
@@ -670,7 +670,7 @@ const HarnessQuestionVariant = ({ slide }) => {
     {slide.bottomLine && (
       <motion.div
         {...fade(1.0)}
-        className="absolute left-[4.8vw] right-[4.8vw] top-[82vh] flex items-center gap-5"
+        className="absolute left-[4.8cqw] right-[4.8cqw] top-[82cqh] flex items-center gap-5"
       >
         {slide.bottomLineLabel && (
           <span
@@ -687,7 +687,7 @@ const HarnessQuestionVariant = ({ slide }) => {
             {slide.bottomLineLabel}
           </span>
         )}
-        <div style={{ fontSize: 'clamp(22px, 1.7vw, 28px)', fontWeight: 560, lineHeight: 1.2 }}>
+        <div style={{ fontSize: 'clamp(22px, 1.7cqw, 28px)', fontWeight: 560, lineHeight: 1.2 }}>
           {slide.bottomLine}
         </div>
       </motion.div>
@@ -698,7 +698,7 @@ const HarnessQuestionVariant = ({ slide }) => {
 
 const HarnessPressureVariant = ({ slide }) => (
   <Shell>
-    <Header slide={slide} maxWidth="84vw" />
+    <Header slide={slide} maxWidth="84cqw" />
     <Content className="grid grid-cols-[38%_1fr] gap-10 items-center">
       <Card delay={0.42} className="p-7">
         <Kicker>The signal changed</Kicker>
@@ -732,7 +732,7 @@ const HarnessPressureVariant = ({ slide }) => (
 
 const HarnessRubricVariant = ({ slide }) => (
   <Shell>
-    <Header slide={slide} maxWidth="86vw" />
+    <Header slide={slide} maxWidth="86cqw" />
     <Content>
       <div className="grid h-full grid-cols-5 gap-4">
         {(slide.levels || []).map((level, index) => (
@@ -761,7 +761,7 @@ const HarnessDefinitionCoreVariant = ({ slide }) => {
   const wrapped = slide.mode === 'wrapped';
   return (
     <Shell>
-      <Header slide={slide} maxWidth="78vw" />
+      <Header slide={slide} maxWidth="78cqw" />
       <Content>
         <svg viewBox="0 0 1200 420" className="h-full w-full">
           {!wrapped && (
@@ -860,18 +860,18 @@ const HarnessDefinitionEquationVariant = ({ slide }) => (
     {slide.kicker && (
       <motion.div
         {...fade(0.18)}
-        className="absolute left-[4.8vw] top-[4vh] text-[15px] uppercase"
+        className="absolute left-[4.8cqw] top-[4cqh] text-[15px] uppercase"
         style={{ color: T.coral, fontFamily: T.mono, letterSpacing: '0.22em' }}
       >
         {slide.kicker}
       </motion.div>
     )}
-    <div className="absolute left-[4.8vw] right-[4.8vw] top-[9vh]">
-      <h1 className="leading-[1.02]" style={{ fontSize: 'clamp(44px, 4.35vw, 74px)', fontWeight: 520 }}>
+    <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[9cqh]">
+      <h1 className="leading-[1.02]" style={{ fontSize: 'clamp(44px, 4.35cqw, 74px)', fontWeight: 520 }}>
         <PartText parts={slide.parts} />
       </h1>
     </div>
-    <div className="absolute left-[5.5vw] right-[5.5vw] top-[25vh] bottom-[20vh] grid grid-cols-[1fr_72px_1fr_72px_1fr] items-stretch">
+    <div className="absolute left-[5.5cqw] right-[5.5cqw] top-[25cqh] bottom-[20cqh] grid grid-cols-[1fr_72px_1fr_72px_1fr] items-stretch">
       {(slide.equation || []).map((item, index) => (
         <React.Fragment key={`${item.title}-${index}`}>
           <Card
@@ -930,7 +930,7 @@ const HarnessDefinitionEquationVariant = ({ slide }) => (
     {slide.concrete && slide.concrete.items && slide.concrete.items.length === 3 && (
       <motion.div
         {...fade(1.18)}
-        className="absolute left-[5.5vw] right-[5.5vw] top-[68vh] grid grid-cols-[1fr_72px_1fr_72px_1fr] items-center"
+        className="absolute left-[5.5cqw] right-[5.5cqw] top-[68cqh] grid grid-cols-[1fr_72px_1fr_72px_1fr] items-center"
       >
         {slide.concrete.items.map((label, index) => (
           <React.Fragment key={`${label}-${index}`}>
@@ -971,7 +971,7 @@ const HarnessDefinitionEquationVariant = ({ slide }) => (
     {slide.bottomLine && (
       <motion.div
         {...fade(1.38)}
-        className="absolute left-[4.8vw] right-[4.8vw] top-[86vh] flex items-center gap-5"
+        className="absolute left-[4.8cqw] right-[4.8cqw] top-[86cqh] flex items-center gap-5"
       >
         {slide.bottomLineLabel && (
           <span
@@ -988,7 +988,7 @@ const HarnessDefinitionEquationVariant = ({ slide }) => (
             {slide.bottomLineLabel}
           </span>
         )}
-        <div style={{ fontSize: 'clamp(22px, 1.7vw, 28px)', fontWeight: 560, lineHeight: 1.2 }}>
+        <div style={{ fontSize: 'clamp(22px, 1.7cqw, 28px)', fontWeight: 560, lineHeight: 1.2 }}>
           {slide.bottomLine}
         </div>
       </motion.div>
@@ -998,7 +998,7 @@ const HarnessDefinitionEquationVariant = ({ slide }) => (
 
 const HarnessWorkProductVariant = ({ slide }) => (
   <Shell>
-    <Header slide={slide} maxWidth="82vw" />
+    <Header slide={slide} maxWidth="82cqw" />
     <Content className="grid grid-cols-[1fr_34%] gap-10 items-center">
       <div>
         <div className="grid grid-cols-4 gap-4">
@@ -1035,8 +1035,8 @@ const HarnessWorkProductVariant = ({ slide }) => (
 
 const HarnessToolboxVariant = ({ slide }) => (
   <Shell>
-    <Header slide={slide} maxWidth="92vw" titleFontSize="clamp(38px, 3.95vw, 64px)" subheadFontSize="clamp(17px, 1.22vw, 21px)" />
-    <div className="absolute left-[4.8vw] right-[4.8vw] top-[21vh]">
+    <Header slide={slide} maxWidth="92cqw" titleFontSize="clamp(38px, 3.95cqw, 64px)" subheadFontSize="clamp(17px, 1.22cqw, 21px)" />
+    <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[21cqh]">
       <div className="grid gap-5" style={{ gridTemplateColumns: `repeat(${(slide.vendors || []).length || 1}, minmax(0, 1fr))` }}>
         {(slide.vendors || []).map((vendor, index) => (
           <Card
@@ -1126,7 +1126,7 @@ const HarnessToolboxVariant = ({ slide }) => (
     {slide.bottomLine && (
       <motion.div
         {...fade(1.0)}
-        className="absolute left-[4.8vw] right-[4.8vw] top-[78vh] flex items-start gap-5"
+        className="absolute left-[4.8cqw] right-[4.8cqw] top-[78cqh] flex items-start gap-5"
       >
         {slide.bottomLineLabel && (
           <span
@@ -1143,7 +1143,7 @@ const HarnessToolboxVariant = ({ slide }) => (
             {slide.bottomLineLabel}
           </span>
         )}
-        <div style={{ fontSize: 'clamp(20px, 1.45vw, 24px)', fontWeight: 560, lineHeight: 1.25 }}>
+        <div style={{ fontSize: 'clamp(20px, 1.45cqw, 24px)', fontWeight: 560, lineHeight: 1.25 }}>
           {slide.bottomLine}
         </div>
       </motion.div>
@@ -1153,7 +1153,7 @@ const HarnessToolboxVariant = ({ slide }) => (
 
 const HarnessWiredVariant = ({ slide }) => (
   <Shell>
-    <Header slide={slide} maxWidth="76vw" />
+    <Header slide={slide} maxWidth="76cqw" />
     <Content>
       <svg viewBox="0 0 1200 430" className="h-full w-full">
         <motion.text {...fade(0.52)} x="115" y="218" textAnchor="end" style={{ fontFamily: T.serif, fontSize: 27, fontStyle: 'italic' }} fill={T.blue}>goal</motion.text>
@@ -1187,13 +1187,13 @@ const HarnessWiredVariant = ({ slide }) => (
 const HarnessManifestoVariant = ({ slide }) => (
   <Shell>
     {slide.marker && !isCitizenAudience(slide) && <Marker slide={slide}>{slide.marker}</Marker>}
-    <div className="absolute inset-x-[14vw] top-[30vh] text-center">
-      <h1 className="leading-[1.04]" style={{ fontSize: 'clamp(58px, 6.3vw, 98px)', fontWeight: 520 }}>
+    <div className="absolute inset-x-[14cqw] top-[30cqh] text-center">
+      <h1 className="leading-[1.04]" style={{ fontSize: 'clamp(58px, 6.3cqw, 98px)', fontWeight: 520 }}>
         <PartText parts={slide.parts} delay={0.2} />
       </h1>
-      <motion.div {...fade(0.7, 0)} className="mx-auto mt-9 h-px w-[28vw]" style={{ background: T.rule }} />
+      <motion.div {...fade(0.7, 0)} className="mx-auto mt-9 h-px w-[28cqw]" style={{ background: T.rule }} />
       {slide.subhead && (
-        <motion.div {...fade(0.86, 0)} className="mx-auto mt-7 max-w-[62vw] italic" style={{ color: T.muted, fontSize: 'clamp(21px, 1.5vw, 26px)', lineHeight: 1.35 }}>
+        <motion.div {...fade(0.86, 0)} className="mx-auto mt-7 max-w-[62cqw] italic" style={{ color: T.muted, fontSize: 'clamp(21px, 1.5cqw, 26px)', lineHeight: 1.35 }}>
           {slide.subhead}
         </motion.div>
       )}
@@ -1209,7 +1209,7 @@ const architectureCardPositions = {
 };
 
 const HarnessArchitectureDiagram = ({ items }) => (
-  <div className="relative mx-auto h-[49vh] w-full max-w-[780px]">
+  <div className="relative mx-auto h-[49cqh] w-full max-w-[780px]">
     <svg viewBox="0 0 780 520" className="absolute inset-0 h-full w-full overflow-visible">
       <motion.circle {...lineDraw(0.45)} cx="390" cy="260" r="116" fill="none" stroke={T.faint} strokeWidth="1.2" />
       <motion.circle {...lineDraw(0.52)} cx="390" cy="260" r="84" fill={T.paper} stroke={T.coralPale} strokeWidth="1.4" />
@@ -1272,8 +1272,8 @@ const HarnessAnatomyIndexVariant = ({ slide }) => {
 
   return (
     <Shell>
-      <Header slide={slide} maxWidth="84vw" />
-      <Content className="grid grid-cols-[58%_1fr] gap-8 items-center" style={{ top: '28vh', bottom: '12vh' }}>
+      <Header slide={slide} maxWidth="84cqw" />
+      <Content className="grid grid-cols-[58%_1fr] gap-8 items-center" style={{ top: '28cqh', bottom: '12cqh' }}>
         <HarnessArchitectureDiagram items={items} />
         <div className="space-y-4">
           <Card delay={0.52} className="p-6">
@@ -1302,7 +1302,7 @@ const HarnessAnatomyIndexVariant = ({ slide }) => {
           </Card>
         </div>
       </Content>
-      <motion.div {...fade(1.12, 0)} className="absolute left-[4.8vw] right-[4.8vw] bottom-[8.8vh] flex items-baseline gap-5">
+      <motion.div {...fade(1.12, 0)} className="absolute left-[4.8cqw] right-[4.8cqw] bottom-[8.8cqh] flex items-baseline gap-5">
         <span className="text-[14px] uppercase" style={{ color: T.coralDark, fontFamily: T.mono, fontWeight: 700, letterSpacing: '0.22em' }}>
           {slide.architectureFooterLabel || 'Across tools'}
         </span>
@@ -1435,18 +1435,18 @@ const HarnessComponentsFrameworkVariant = ({ slide }) => (
   <Shell className="harness-components-slide">
     <Marker slide={slide}>{slide.marker}</Marker>
 
-    <div className="harness-components-heading absolute left-[4.8vw] right-[4.8vw] top-[5vh]" style={{ maxWidth: '88vw' }}>
-      <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(40px, 4vw, 64px)', fontWeight: 520 }}>
+    <div className="harness-components-heading absolute left-[4.8cqw] right-[4.8cqw] top-[5cqh]" style={{ maxWidth: '88cqw' }}>
+      <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(40px, 4cqw, 64px)', fontWeight: 520 }}>
         <PartText parts={slide.parts} />
       </h1>
       {slide.subhead && (
-        <motion.div {...fade(0.34)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(19px, 1.3vw, 22px)' }}>
+        <motion.div {...fade(0.34)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(19px, 1.3cqw, 22px)' }}>
           {slide.subhead}
         </motion.div>
       )}
     </div>
 
-    <div className="harness-components-body absolute left-[4.8vw] right-[4.8vw] top-[18vh]">
+    <div className="harness-components-body absolute left-[4.8cqw] right-[4.8cqw] top-[18cqh]">
       <div className="harness-components-grid grid grid-cols-2 gap-4">
         {(slide.components || []).map((component, index) => (
           <Card
@@ -1461,11 +1461,11 @@ const HarnessComponentsFrameworkVariant = ({ slide }) => (
                   <span className="text-[15px] uppercase" style={{ color: component.color || T.coralDark, fontFamily: T.mono, letterSpacing: '0.16em', fontWeight: 800 }}>
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <span className="uppercase" style={{ color: component.color || T.coralDark, fontFamily: T.mono, fontSize: 'clamp(22px, 1.65vw, 32px)', letterSpacing: '0.1em', fontWeight: 900, lineHeight: 0.92 }}>
+                  <span className="uppercase" style={{ color: component.color || T.coralDark, fontFamily: T.mono, fontSize: 'clamp(22px, 1.65cqw, 32px)', letterSpacing: '0.1em', fontWeight: 900, lineHeight: 0.92 }}>
                     {component.kicker}
                   </span>
                 </div>
-                <div className="mt-1.5" style={{ fontSize: 'clamp(23px, 1.62vw, 29px)', lineHeight: 1.02, fontWeight: 620, color: T.ink }}>
+                <div className="mt-1.5" style={{ fontSize: 'clamp(23px, 1.62cqw, 29px)', lineHeight: 1.02, fontWeight: 620, color: T.ink }}>
                   {component.title}
                 </div>
               </div>
@@ -1519,18 +1519,18 @@ const HarnessWhileLoopVariant = ({ slide }) => {
       <Marker slide={slide}>{slide.marker}</Marker>
       <JobSpine activeKey={slide.spineActive} />
 
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[5vh]" style={{ maxWidth: '78vw' }}>
-        <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(40px, 4vw, 64px)', fontWeight: 520 }}>
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[5cqh]" style={{ maxWidth: '78cqw' }}>
+        <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(40px, 4cqw, 64px)', fontWeight: 520 }}>
           <PartText parts={slide.parts} />
         </h1>
         {slide.subhead && (
-          <motion.div {...fade(0.38)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(19px, 1.3vw, 22px)' }}>
+          <motion.div {...fade(0.38)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(19px, 1.3cqw, 22px)' }}>
             {slide.subhead}
           </motion.div>
         )}
       </div>
 
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[19vh] bottom-[12vh] grid grid-cols-[40%_1fr] gap-7 items-stretch">
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[19cqh] bottom-[12cqh] grid grid-cols-[40%_1fr] gap-7 items-stretch">
         {/* Left: Animated loop diagram */}
         <Card delay={0.5} className="flex flex-col p-5">
           <div className="self-start text-[14px] uppercase" style={{ color: T.coral, fontFamily: T.mono, letterSpacing: '0.22em', fontWeight: 800 }}>
@@ -1667,22 +1667,22 @@ const HarnessContextVariant = ({ slide }) => (
   <Shell>
     <Marker slide={slide}>{slide.marker}</Marker>
     <JobSpine activeKey={slide.spineActive} />
-    <div className="absolute left-[4.8vw] right-[4.8vw] top-[4vh]">
+    <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[4cqh]">
       <div className="flex items-baseline gap-7">
         {slide.number ? (
-          <motion.div {...fade(0.16)} style={{ color: T.coral, fontSize: 'clamp(70px, 6.4vw, 108px)', fontStyle: 'italic', lineHeight: 0.9 }}>
+          <motion.div {...fade(0.16)} style={{ color: T.coral, fontSize: 'clamp(70px, 6.4cqw, 108px)', fontStyle: 'italic', lineHeight: 0.9 }}>
             {slide.number}
           </motion.div>
         ) : null}
-        <motion.div {...fade(0.22)} style={{ color: T.ink, fontSize: 'clamp(54px, 5vw, 86px)', lineHeight: 0.95, fontWeight: 520 }}>
+        <motion.div {...fade(0.22)} style={{ color: T.ink, fontSize: 'clamp(54px, 5cqw, 86px)', lineHeight: 0.95, fontWeight: 520 }}>
           {slide.title || 'Context management'}
         </motion.div>
       </div>
-      <motion.div {...fade(0.38)} className={`${slide.number ? 'ml-[9.7vw]' : ''} mt-2 italic`} style={{ color: T.muted, fontSize: 'clamp(22px, 1.9vw, 32px)', lineHeight: 1.15 }}>
+      <motion.div {...fade(0.38)} className={`${slide.number ? 'ml-[9.7cqw]' : ''} mt-2 italic`} style={{ color: T.muted, fontSize: 'clamp(22px, 1.9cqw, 32px)', lineHeight: 1.15 }}>
         {slide.subtitle || 'what to keep · what to summarize · what to drop'}
       </motion.div>
     </div>
-    <div className="absolute left-[4.8vw] right-[4.8vw] top-[25vh]">
+    <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[25cqh]">
       <Card delay={0.48} className="p-7">
         <div className="grid grid-cols-[auto_1fr_auto] items-center gap-5">
           <Kicker>Context budget</Kicker>
@@ -1791,18 +1791,18 @@ const HarnessFrameworkCardsVariant = ({ slide }) => (
     <Marker slide={slide}>{slide.marker}</Marker>
     <JobSpine activeKey={slide.spineActive} />
 
-    <div className="absolute left-[4.8vw] right-[4.8vw] top-[10vh]" style={{ maxWidth: '88vw' }}>
-      <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(40px, 4vw, 64px)', fontWeight: 520 }}>
+    <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[10cqh]" style={{ maxWidth: '88cqw' }}>
+      <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(40px, 4cqw, 64px)', fontWeight: 520 }}>
         <PartText parts={slide.parts} />
       </h1>
       {slide.subhead && (
-        <motion.div {...fade(0.34)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(19px, 1.3vw, 22px)' }}>
+        <motion.div {...fade(0.34)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(19px, 1.3cqw, 22px)' }}>
           {slide.subhead}
         </motion.div>
       )}
     </div>
 
-    <div className="absolute left-[4.8vw] right-[4.8vw] top-[24vh] bottom-[12vh] flex flex-col gap-4">
+    <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[24cqh] bottom-[12cqh] flex flex-col gap-4">
       <div
         className="grid gap-5 flex-1"
         style={{ gridTemplateColumns: `repeat(${slide.gridColumns || (slide.connected ? 4 : slide.columns?.length > 4 ? 3 : 4)}, minmax(0, 1fr))` }}
@@ -1913,7 +1913,7 @@ const HarnessCitizenEcosystemVariant = ({ slide }) => {
           <MiniIcon type={artifact.icon || 'dot'} color={tone.ink} className="h-6 w-6" />
         </div>
         <div className="min-w-0">
-          <div style={{ color: T.ink, fontFamily: T.sans, fontSize: 'clamp(17.5px, 1vw, 22px)', lineHeight: 0.94, fontWeight: 820, letterSpacing: '-0.01em' }}>
+          <div style={{ color: T.ink, fontFamily: T.sans, fontSize: 'clamp(17.5px, 1cqw, 22px)', lineHeight: 0.94, fontWeight: 820, letterSpacing: '-0.01em' }}>
             {artifact.title}
           </div>
           <div className="mt-1 uppercase" style={{ color: tone.ink, fontFamily: T.mono, fontSize: 11, lineHeight: 1.1, fontWeight: 850, letterSpacing: '0.08em' }}>
@@ -1928,14 +1928,14 @@ const HarnessCitizenEcosystemVariant = ({ slide }) => {
     <Shell>
       <Header
         slide={slide}
-        maxWidth={isCompactProgramSlide ? '92vw' : '86vw'}
-        titleFontSize={isCompactProgramSlide ? 'clamp(31px, 3.25vw, 56px)' : 'clamp(40px, 4.2vw, 66px)'}
-        subheadFontSize={isCompactProgramSlide ? 'clamp(15px, 1.02vw, 19px)' : 'clamp(17px, 1.22vw, 22px)'}
-        top={isCompactProgramSlide ? '6.4vh' : undefined}
+        maxWidth={isCompactProgramSlide ? '92cqw' : '86cqw'}
+        titleFontSize={isCompactProgramSlide ? 'clamp(31px, 3.25cqw, 56px)' : 'clamp(40px, 4.2cqw, 66px)'}
+        subheadFontSize={isCompactProgramSlide ? 'clamp(15px, 1.02cqw, 19px)' : 'clamp(17px, 1.22cqw, 22px)'}
+        top={isCompactProgramSlide ? '6.4cqh' : undefined}
         noWrap={isCompactProgramSlide}
       />
 
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[19vh] bottom-[22vh]">
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[19cqh] bottom-[22cqh]">
         <div className="grid h-full grid-cols-[34%_1fr] gap-5">
           <motion.div
             {...fade(0.42)}
@@ -1952,10 +1952,10 @@ const HarnessCitizenEcosystemVariant = ({ slide }) => {
 
             <div className="mt-4">
               <Kicker>{slide.center?.kicker || 'OVERARCHING HARNESS'}</Kicker>
-              <div className="mt-1" style={{ color: T.ink, fontFamily: T.serif, fontSize: 'clamp(34px, 3vw, 52px)', lineHeight: 0.9, fontWeight: 560 }}>
+              <div className="mt-1" style={{ color: T.ink, fontFamily: T.serif, fontSize: 'clamp(34px, 3cqw, 52px)', lineHeight: 0.9, fontWeight: 560 }}>
                 {slide.center?.title || 'TritonAI'}
               </div>
-              <div className="mt-2.5 max-w-[30rem]" style={{ color: T.muted, fontFamily: T.sans, fontSize: 'clamp(15.5px, 0.86vw, 17.5px)', lineHeight: 1.16, fontWeight: 570 }}>
+              <div className="mt-2.5 max-w-[30rem]" style={{ color: T.muted, fontFamily: T.sans, fontSize: 'clamp(15.5px, 0.86cqw, 17.5px)', lineHeight: 1.16, fontWeight: 570 }}>
                 {slide.center?.body}
               </div>
             </div>
@@ -1984,7 +1984,7 @@ const HarnessCitizenEcosystemVariant = ({ slide }) => {
               style={{ objectPosition: 'left top' }}
             />
             <div className="absolute inset-x-0 bottom-0 z-10 border-t bg-white/92 px-4 py-2.5 backdrop-blur-sm" style={{ borderColor: '#e8e0d2' }}>
-              <div style={{ color: T.ink, fontFamily: T.sans, fontSize: 'clamp(15px, 0.86vw, 17.5px)', lineHeight: 1.15, fontWeight: 650 }}>
+              <div style={{ color: T.ink, fontFamily: T.sans, fontSize: 'clamp(15px, 0.86cqw, 17.5px)', lineHeight: 1.15, fontWeight: 650 }}>
                 {slide.interfaceCaption}
               </div>
             </div>
@@ -1995,7 +1995,7 @@ const HarnessCitizenEcosystemVariant = ({ slide }) => {
       {governance.title && (
         <motion.div
           {...fade(0.96)}
-          className="absolute left-[4.8vw] right-[4.8vw] top-[79vh] grid grid-cols-[24%_1fr] gap-4 rounded-[8px] border bg-white/74 p-3.5"
+          className="absolute left-[4.8cqw] right-[4.8cqw] top-[79cqh] grid grid-cols-[24%_1fr] gap-4 rounded-[8px] border bg-white/74 p-3.5"
           style={{ borderColor: '#cddbbf', boxShadow: '0 10px 24px rgba(23,24,20,0.08)' }}
         >
           <div className="flex items-center gap-3">
@@ -2004,13 +2004,13 @@ const HarnessCitizenEcosystemVariant = ({ slide }) => {
             </div>
             <div>
               <Kicker style={{ color: T.green, fontSize: 12.5 }}>{governance.label || 'governance layer'}</Kicker>
-              <div style={{ color: T.ink, fontFamily: T.sans, fontSize: 'clamp(22px, 1.45vw, 27px)', lineHeight: 1, fontWeight: 790 }}>
+              <div style={{ color: T.ink, fontFamily: T.sans, fontSize: 'clamp(22px, 1.45cqw, 27px)', lineHeight: 1, fontWeight: 790 }}>
                 {governance.title}
               </div>
             </div>
           </div>
           <div className="flex min-w-0 items-center gap-3">
-            <div className="min-w-[20rem] flex-1" style={{ color: T.muted, fontFamily: T.sans, fontSize: 'clamp(16px, 0.9vw, 18px)', lineHeight: 1.22, fontWeight: 560 }}>
+            <div className="min-w-[20rem] flex-1" style={{ color: T.muted, fontFamily: T.sans, fontSize: 'clamp(16px, 0.9cqw, 18px)', lineHeight: 1.22, fontWeight: 560 }}>
               {governance.body}
             </div>
             <div className="flex flex-wrap justify-end gap-2">
@@ -2030,11 +2030,11 @@ const HarnessCitizenEcosystemVariant = ({ slide }) => {
       )}
 
       {slide.bottomLine && !slide.hideBottomLine && (
-        <motion.div {...fade(1.22)} className="absolute left-[4.8vw] right-[4.8vw] top-[89vh] flex items-start gap-5">
+        <motion.div {...fade(1.22)} className="absolute left-[4.8cqw] right-[4.8cqw] top-[89cqh] flex items-start gap-5">
           <span className="shrink-0 rounded-[5px] px-3 py-2 text-[14px]" style={{ background: T.coral, color: '#fff', fontFamily: T.mono, fontWeight: 800, letterSpacing: '0.22em', whiteSpace: 'nowrap' }}>
             {slide.bottomLineLabel || 'PROGRAM MODEL'}
           </span>
-          <div style={{ color: T.ink, fontSize: 'clamp(15.5px, 0.95vw, 18px)', fontWeight: 560, lineHeight: 1.24 }}>
+          <div style={{ color: T.ink, fontSize: 'clamp(15.5px, 0.95cqw, 18px)', fontWeight: 560, lineHeight: 1.24 }}>
             {slide.bottomLine}
           </div>
         </motion.div>
@@ -2065,13 +2065,13 @@ const HarnessDeveloperApiProgramVariant = ({ slide }) => {
     <Shell>
      <div className="absolute inset-0" style={{ fontFamily: T.sans }}>
 
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[2.5vh] text-center">
-        <motion.h1 {...fade(0.12)} style={{ color: T.ink, fontFamily: titleFont, fontSize: 'clamp(32px, 3vw, 50px)', lineHeight: 0.92, fontWeight: isCitizenAudience(slide) ? 560 : 800, letterSpacing: '0' }}>
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[2.5cqh] text-center">
+        <motion.h1 {...fade(0.12)} style={{ color: T.ink, fontFamily: titleFont, fontSize: 'clamp(32px, 3cqw, 50px)', lineHeight: 0.92, fontWeight: isCitizenAudience(slide) ? 560 : 800, letterSpacing: '0' }}>
           {slide.programTitle || 'TritonAI API Program'}
         </motion.h1>
       </div>
 
-      <div className="absolute left-[5.8vw] right-[5.8vw] top-[10vh] grid grid-cols-[20%_18.5%_1fr_26%] items-center gap-6">
+      <div className="absolute left-[5.8cqw] right-[5.8cqw] top-[10cqh] grid grid-cols-[20%_18.5%_1fr_26%] items-center gap-6">
         <div>
           <Kicker className="mb-2" style={{ color: T.muted }}>{slide.usersLabel || 'Campus users'}</Kicker>
           <div className="space-y-2">
@@ -2162,7 +2162,7 @@ const HarnessDeveloperApiProgramVariant = ({ slide }) => {
         </div>
       </div>
 
-      <div className="absolute left-[5.8vw] right-[5.8vw] top-[42vh]">
+      <div className="absolute left-[5.8cqw] right-[5.8cqw] top-[42cqh]">
         <div className="mb-3 text-center text-[17px] uppercase" style={{ color: T.muted, fontFamily: T.mono, fontWeight: 800, letterSpacing: '0.18em' }}>How to get access</div>
         <div className="grid grid-cols-4 gap-5">
           {accessSteps.map((step, index) => (
@@ -2177,7 +2177,7 @@ const HarnessDeveloperApiProgramVariant = ({ slide }) => {
         </div>
       </div>
 
-      <div className="absolute left-[5.8vw] right-[5.8vw] top-[60vh] grid grid-cols-2 gap-4">
+      <div className="absolute left-[5.8cqw] right-[5.8cqw] top-[60cqh] grid grid-cols-2 gap-4">
         {ownership.map((owner, index) => (
           <Card key={owner.title} delay={1.35 + index * 0.08} className="p-3">
             <div className="text-[16px] uppercase" style={{ color: T.coralDark, fontFamily: T.mono, letterSpacing: '0.18em', fontWeight: 800 }}>
@@ -2192,7 +2192,7 @@ const HarnessDeveloperApiProgramVariant = ({ slide }) => {
         ))}
       </div>
 
-      <div className="absolute left-[5.8vw] right-[5.8vw] top-[76vh] flex items-center justify-between gap-3 flex-wrap">
+      <div className="absolute left-[5.8cqw] right-[5.8cqw] top-[76cqh] flex items-center justify-between gap-3 flex-wrap">
         {footerBadges.map((badge, index) => (
           <React.Fragment key={badge}>
             <motion.div {...fade(1.52 + index * 0.04, 0)} className="whitespace-nowrap text-[16px] uppercase" style={{ color: '#6f7b8b', fontFamily: T.mono, fontWeight: 800, letterSpacing: '0.06em' }}>
@@ -2283,19 +2283,19 @@ const HarnessCampusHostingVariant = ({ slide }) => {
       <Marker slide={slide}>{slide.marker}</Marker>
      <div className="absolute inset-0" style={{ fontFamily: T.sans }}>
 
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[5vh]" style={{ maxWidth: '88vw' }}>
-        <h1 className="leading-[0.98]" style={{ fontFamily: titleFont, fontSize: 'clamp(38px, 3.8vw, 60px)', fontWeight: isCitizenAudience(slide) ? 520 : 800 }}>
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[5cqh]" style={{ maxWidth: '88cqw' }}>
+        <h1 className="leading-[0.98]" style={{ fontFamily: titleFont, fontSize: 'clamp(38px, 3.8cqw, 60px)', fontWeight: isCitizenAudience(slide) ? 520 : 800 }}>
           <PartText parts={slide.parts} />
         </h1>
         {slide.subhead && (
-          <motion.div {...fade(0.34)} className="mt-2" style={{ color: T.muted, fontFamily: T.sans, fontSize: 'clamp(18px, 1.2vw, 21px)' }}>
+          <motion.div {...fade(0.34)} className="mt-2" style={{ color: T.muted, fontFamily: T.sans, fontSize: 'clamp(18px, 1.2cqw, 21px)' }}>
             {slide.subhead}
           </motion.div>
         )}
       </div>
 
       {/* 4 tier rows */}
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[16vh] bottom-[8vh] flex flex-col gap-8">
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[16cqh] bottom-[8cqh] flex flex-col gap-8">
         {tiers.map((tier, index) => {
           const tierNum = index;
           return (
@@ -2523,12 +2523,12 @@ const HarnessSubagentsVariant = ({ slide }) => {
       <Marker slide={slide}>{slide.marker}</Marker>
       <JobSpine activeKey={slide.spineActive} />
 
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[5vh]" style={{ maxWidth: '88vw' }}>
-        <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(40px, 4vw, 64px)', fontWeight: 520 }}>
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[5cqh]" style={{ maxWidth: '88cqw' }}>
+        <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(40px, 4cqw, 64px)', fontWeight: 520 }}>
           <PartText parts={slide.parts} />
         </h1>
         {slide.subhead && (
-          <motion.div {...fade(0.34)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(19px, 1.3vw, 22px)' }}>
+          <motion.div {...fade(0.34)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(19px, 1.3cqw, 22px)' }}>
             {slide.subhead}
           </motion.div>
         )}
@@ -2537,7 +2537,7 @@ const HarnessSubagentsVariant = ({ slide }) => {
       {/* Parent main-thread box, with breathing room under the subhead */}
       <motion.div
         {...fade(0.45)}
-        className="absolute top-[19vh] left-1/2 -translate-x-1/2 flex h-[58px] w-[280px] items-center justify-center rounded-[8px]"
+        className="absolute top-[19cqh] left-1/2 -translate-x-1/2 flex h-[58px] w-[280px] items-center justify-center rounded-[8px]"
         style={{
           background: T.black,
           color: '#fff',
@@ -2556,9 +2556,9 @@ const HarnessSubagentsVariant = ({ slide }) => {
 
       {/* Sub-agents diagram — orchestrator tree with animated dispatch + return.
           The container top is anchored to the bottom of the parent main-thread box
-          (19vh + 58px) and the SVG itself is yMin-aligned so the dispatch paths
+          (19cqh + 58px) and the SVG itself is yMin-aligned so the dispatch paths
           emerge directly from the parent rather than from a floating gap below it. */}
-      <div className="absolute left-[4.8vw] right-[4.8vw] bottom-[10vh]" style={{ top: 'calc(19vh + 58px)' }}>
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] bottom-[10cqh]" style={{ top: 'calc(19cqh + 58px)' }}>
         <svg viewBox="0 0 1240 460" preserveAspectRatio="xMidYMin meet" className="h-full w-full overflow-visible">
           {/* Top dispatch — colored paths from parent (above SVG) down to each sub-agent, with goal chips and marching-ants flow */}
           {agents.map((agent, index) => {
@@ -2862,8 +2862,8 @@ const HarnessPermissionsVariant = ({ slide }) => (
 
 const HarnessUcsdVariant = ({ slide }) => (
   <Shell>
-    <Header slide={slide} maxWidth="86vw" />
-    <Content className="grid grid-cols-[29%_1fr_29%] gap-7 items-center" style={{ top: '30vh', bottom: '12vh' }}>
+    <Header slide={slide} maxWidth="86cqw" />
+    <Content className="grid grid-cols-[29%_1fr_29%] gap-7 items-center" style={{ top: '30cqh', bottom: '12cqh' }}>
       <div className="space-y-5">
         {(slide.left || []).map((item, index) => (
           <Card key={`${item.title}-${index}`} delay={0.42 + index * 0.1} className="p-5">
@@ -2874,7 +2874,7 @@ const HarnessUcsdVariant = ({ slide }) => (
         ))}
       </div>
       <div>
-        <motion.div {...fade(0.62)} className="relative mx-auto flex h-[34vh] w-[34vh] items-center justify-center rounded-full border" style={{ borderColor: T.coralPale, background: '#fff8f2' }}>
+        <motion.div {...fade(0.62)} className="relative mx-auto flex h-[34cqh] w-[34cqh] items-center justify-center rounded-full border" style={{ borderColor: T.coralPale, background: '#fff8f2' }}>
           <div className="absolute inset-[9%] rounded-full border" style={{ borderColor: T.faint }} />
           <div className="absolute inset-[22%] rounded-full" style={{ background: T.bluePale }} />
           <div className="relative text-center">
@@ -2909,7 +2909,7 @@ const HarnessUcsdVariant = ({ slide }) => (
 
 const HarnessActionPlanVariant = ({ slide }) => (
   <Shell>
-    <Header slide={slide} maxWidth="86vw" />
+    <Header slide={slide} maxWidth="86cqw" />
     <Content className="grid grid-cols-[1fr_34%] gap-10 items-center">
       <div className="grid grid-cols-3 gap-5">
         {(slide.actions || []).map((action, index) => (
@@ -2941,19 +2941,19 @@ const HarnessRecapVariant = ({ slide }) => {
     <Shell>
       <Marker slide={slide}>{slide.marker}</Marker>
 
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[3vh]" style={{ maxWidth: '92vw' }}>
-        <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(38px, 3.8vw, 60px)', fontWeight: 520 }}>
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[3cqh]" style={{ maxWidth: '92cqw' }}>
+        <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(38px, 3.8cqw, 60px)', fontWeight: 520 }}>
           <PartText parts={slide.parts || [{ text: 'Recap: rubric, harness, expectations.' }]} />
         </h1>
         {slide.subhead && (
-          <motion.div {...fade(0.34)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(18px, 1.2vw, 22px)' }}>
+          <motion.div {...fade(0.34)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(18px, 1.2cqw, 22px)' }}>
             {slide.subhead}
           </motion.div>
         )}
       </div>
 
       {/* 5-level rubric — main visual */}
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[14vh] grid grid-cols-5 gap-3">
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[14cqh] grid grid-cols-5 gap-3">
         {rubric.map((level, index) => {
           const accentColor = level.color || T.coralDark;
           const fillColor = level.fill || '#fff8f2';
@@ -3015,7 +3015,7 @@ const HarnessRecapVariant = ({ slide }) => {
       </div>
 
       {/* Movement indicator — gradient arrow tight under the rubric */}
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[57vh] flex items-center gap-3">
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[57cqh] flex items-center gap-3">
         <span className="text-[13px] uppercase shrink-0" style={{ color: T.muted, fontFamily: T.mono, letterSpacing: '0.22em', fontWeight: 800 }}>
           Direction of growth
         </span>
@@ -3043,7 +3043,7 @@ const HarnessRecapVariant = ({ slide }) => {
       {slide.bottomLine && (
         <motion.div
           {...fade(1.0)}
-          className="absolute left-[4.8vw] right-[4.8vw] top-[65vh] flex items-start gap-5"
+          className="absolute left-[4.8cqw] right-[4.8cqw] top-[65cqh] flex items-start gap-5"
         >
           {slide.bottomLineLabel && (
             <span
@@ -3060,7 +3060,7 @@ const HarnessRecapVariant = ({ slide }) => {
               {slide.bottomLineLabel}
             </span>
           )}
-          <div style={{ fontSize: 'clamp(19px, 1.4vw, 22px)', fontWeight: 560, lineHeight: 1.3 }}>
+          <div style={{ fontSize: 'clamp(19px, 1.4cqw, 22px)', fontWeight: 560, lineHeight: 1.3 }}>
             {slide.bottomLine}
           </div>
         </motion.div>
@@ -3070,7 +3070,7 @@ const HarnessRecapVariant = ({ slide }) => {
       {slide.poweredBy && (
         <motion.div
           {...fade(1.2)}
-          className="absolute left-[4.8vw] right-[4.8vw] top-[67vh] flex items-center gap-4 flex-wrap"
+          className="absolute left-[4.8cqw] right-[4.8cqw] top-[67cqh] flex items-center gap-4 flex-wrap"
         >
           <span className="text-[13px] uppercase shrink-0" style={{ color: T.muted, fontFamily: T.mono, letterSpacing: '0.22em', fontWeight: 800 }}>
             {slide.poweredByLabel || 'Powered by the program'}
@@ -3109,26 +3109,26 @@ const HarnessConvergenceVariant = ({ slide }) => {
       {slide.kicker && (
         <motion.div
           {...fade(0.18)}
-          className="absolute left-[4.8vw] top-[5vh] text-[15px] uppercase"
+          className="absolute left-[4.8cqw] top-[5cqh] text-[15px] uppercase"
           style={{ color: T.coral, fontFamily: T.mono, letterSpacing: '0.22em' }}
         >
           {slide.kicker}
         </motion.div>
       )}
       <h1
-        className="absolute left-[4.8vw] right-[4.8vw] top-[10vh] leading-[0.96]"
-        style={{ fontSize: 'clamp(48px, 5.4vw, 86px)', fontWeight: 520 }}
+        className="absolute left-[4.8cqw] right-[4.8cqw] top-[10cqh] leading-[0.96]"
+        style={{ fontSize: 'clamp(48px, 5.4cqw, 86px)', fontWeight: 520 }}
       >
         <PartText parts={slide.parts} delay={0.25} />
       </h1>
       {slide.subhead && (
         <motion.div
           {...fade(0.5)}
-          className="absolute left-[4.8vw] top-[28vh] italic"
+          className="absolute left-[4.8cqw] top-[28cqh] italic"
           style={{
             color: T.muted,
-            fontSize: 'clamp(20px, 1.4vw, 24px)',
-            maxWidth: '74vw',
+            fontSize: 'clamp(20px, 1.4cqw, 24px)',
+            maxWidth: '74cqw',
             lineHeight: 1.32
           }}
         >
@@ -3136,7 +3136,7 @@ const HarnessConvergenceVariant = ({ slide }) => {
         </motion.div>
       )}
 
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[33vh] bottom-[20vh] grid grid-cols-[1fr_120px_1fr] items-stretch gap-0">
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[33cqh] bottom-[20cqh] grid grid-cols-[1fr_120px_1fr] items-stretch gap-0">
         <Card delay={0.65} className="p-9">
           <div className="flex items-center gap-3">
             <span
@@ -3311,7 +3311,7 @@ const HarnessConvergenceVariant = ({ slide }) => {
       {slide.outcome && (
         <motion.div
           {...fade(1.4)}
-          className="absolute left-[4.8vw] right-[4.8vw] top-[86vh] flex items-center gap-5"
+          className="absolute left-[4.8cqw] right-[4.8cqw] top-[86cqh] flex items-center gap-5"
         >
           <span
             className="rounded-[5px] px-3 py-2 text-[14px]"
@@ -3326,7 +3326,7 @@ const HarnessConvergenceVariant = ({ slide }) => {
           >
             {slide.outcome.label || 'PARADIGM SHIFT'}
           </span>
-          <div style={{ fontSize: 'clamp(22px, 1.7vw, 28px)', fontWeight: 560, lineHeight: 1.2 }}>
+          <div style={{ fontSize: 'clamp(22px, 1.7cqw, 28px)', fontWeight: 560, lineHeight: 1.2 }}>
             {slide.outcome.headline}
           </div>
         </motion.div>
@@ -3349,18 +3349,18 @@ const HarnessDataUnlockVariant = ({ slide }) => {
     <Shell>
       <Marker slide={slide}>{slide.marker}</Marker>
 
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[3vh]" style={{ maxWidth: '88vw' }}>
-        <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(34px, 3.5vw, 56px)', fontWeight: 520 }}>
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[3cqh]" style={{ maxWidth: '88cqw' }}>
+        <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(34px, 3.5cqw, 56px)', fontWeight: 520 }}>
           <PartText parts={slide.parts} />
         </h1>
         {slide.subhead && (
-          <motion.div {...fade(0.38)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(18px, 1.25vw, 21px)' }}>
+          <motion.div {...fade(0.38)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(18px, 1.25cqw, 21px)' }}>
             {slide.subhead}
           </motion.div>
         )}
       </div>
 
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[12.5vh] grid grid-cols-[1fr_300px] gap-4 items-start">
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[12.5cqh] grid grid-cols-[1fr_300px] gap-4 items-start">
         {/* Center: stack of harnesses → MCP → data ecosystem */}
         <div className="flex flex-col gap-1.5">
           {/* Top: Harnesses row */}
@@ -3570,7 +3570,7 @@ const HarnessDataUnlockVariant = ({ slide }) => {
       {slide.bottomLine && (
         <motion.div
           {...fade(2.05)}
-          className="absolute left-[4.8vw] right-[4.8vw] top-[83vh] flex items-start gap-5"
+          className="absolute left-[4.8cqw] right-[4.8cqw] top-[83cqh] flex items-start gap-5"
         >
           {slide.bottomLineLabel && (
             <span
@@ -3580,7 +3580,7 @@ const HarnessDataUnlockVariant = ({ slide }) => {
               {slide.bottomLineLabel}
             </span>
           )}
-          <div style={{ fontSize: 'clamp(21px, 1.55vw, 26px)', fontWeight: 560, lineHeight: 1.28 }}>
+          <div style={{ fontSize: 'clamp(21px, 1.55cqw, 26px)', fontWeight: 560, lineHeight: 1.28 }}>
             {slide.bottomLine}
           </div>
         </motion.div>
@@ -3780,19 +3780,19 @@ const HarnessTwoEnvironmentsVariant = ({ slide }) => {
     <Shell>
       <Marker slide={slide}>{slide.marker}</Marker>
 
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[3vh]" style={{ maxWidth: '88vw' }}>
-        <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(38px, 3.8vw, 60px)', fontWeight: 520 }}>
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[3cqh]" style={{ maxWidth: '88cqw' }}>
+        <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(38px, 3.8cqw, 60px)', fontWeight: 520 }}>
           <PartText parts={slide.parts} />
         </h1>
         {slide.subhead && (
-          <motion.div {...fade(0.38)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(18px, 1.25vw, 21px)' }}>
+          <motion.div {...fade(0.38)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(18px, 1.25cqw, 21px)' }}>
             {slide.subhead}
           </motion.div>
         )}
       </div>
 
       {/* Two environment scenes */}
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[11vh] bottom-[37vh] grid grid-cols-2 grid-rows-[1fr] gap-6 items-stretch">
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[11cqh] bottom-[37cqh] grid grid-cols-2 grid-rows-[1fr] gap-6 items-stretch">
         {envs.map((env, i) => {
           const tone = tones[env.tone] || tones.blue;
           return (
@@ -3816,7 +3816,7 @@ const HarnessTwoEnvironmentsVariant = ({ slide }) => {
                     style={{
                       color: tone.ink,
                       fontFamily: T.mono,
-                      fontSize: 'clamp(20px, 1.6vw, 24px)',
+                      fontSize: 'clamp(20px, 1.6cqw, 24px)',
                       fontWeight: 800,
                       letterSpacing: '0.16em',
                       lineHeight: 1
@@ -3874,7 +3874,7 @@ const HarnessTwoEnvironmentsVariant = ({ slide }) => {
       {slide.transition && (
         <motion.div
           {...fade(0.92)}
-          className="absolute left-[4.8vw] right-[4.8vw] top-[65vh] rounded-[8px] border-2 border-dashed px-5 py-2.5"
+          className="absolute left-[4.8cqw] right-[4.8cqw] top-[65cqh] rounded-[8px] border-2 border-dashed px-5 py-2.5"
           style={{ borderColor: T.coral, background: '#fffaf5' }}
         >
           <div className="flex items-center gap-4">
@@ -3917,8 +3917,8 @@ const HarnessTwoEnvironmentsVariant = ({ slide }) => {
       {slide.bottomLine && !slide.configRepo && (
         <motion.div
           {...fade(1.1)}
-          className="absolute left-[4.8vw] right-[4.8vw] top-[87vh] italic"
-          style={{ color: T.muted, fontFamily: T.serif, fontSize: 'clamp(17px, 1.15vw, 21px)' }}
+          className="absolute left-[4.8cqw] right-[4.8cqw] top-[87cqh] italic"
+          style={{ color: T.muted, fontFamily: T.serif, fontSize: 'clamp(17px, 1.15cqw, 21px)' }}
         >
           {slide.bottomLine}
         </motion.div>
@@ -3928,7 +3928,7 @@ const HarnessTwoEnvironmentsVariant = ({ slide }) => {
       {slide.configRepo && (
         <motion.div
           {...fade(1.05)}
-          className="absolute left-[4.8vw] right-[4.8vw] top-[74vh] rounded-[8px] border-2 border-dashed px-5 py-2.5"
+          className="absolute left-[4.8cqw] right-[4.8cqw] top-[74cqh] rounded-[8px] border-2 border-dashed px-5 py-2.5"
           style={{ borderColor: T.blue, background: T.bluePale }}
         >
           <div className="flex items-baseline gap-3 flex-wrap">
@@ -3984,18 +3984,18 @@ const HarnessConfigRepoVariant = ({ slide }) => {
     <Shell>
       <Marker slide={slide}>{slide.marker}</Marker>
 
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[3vh]" style={{ maxWidth: '88vw' }}>
-        <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(38px, 3.8vw, 60px)', fontWeight: 520 }}>
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[3cqh]" style={{ maxWidth: '88cqw' }}>
+        <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(38px, 3.8cqw, 60px)', fontWeight: 520 }}>
           <PartText parts={slide.parts} />
         </h1>
         {slide.subhead && (
-          <motion.div {...fade(0.38)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(18px, 1.25vw, 21px)' }}>
+          <motion.div {...fade(0.38)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(18px, 1.25cqw, 21px)' }}>
             {slide.subhead}
           </motion.div>
         )}
       </div>
 
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[15vh] bottom-[14vh] grid grid-cols-[42%_1fr] gap-8 items-stretch">
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[15cqh] bottom-[14cqh] grid grid-cols-[42%_1fr] gap-8 items-stretch">
         {/* Repo box */}
         <Card delay={0.5} className="flex flex-col p-6">
           <div
@@ -4072,8 +4072,8 @@ const HarnessConfigRepoVariant = ({ slide }) => {
       {slide.principle && (
         <motion.div
           {...fade(1.2)}
-          className="absolute left-[4.8vw] right-[4.8vw] top-[87vh] italic"
-          style={{ color: T.muted, fontFamily: T.serif, fontSize: 'clamp(17px, 1.15vw, 21px)' }}
+          className="absolute left-[4.8cqw] right-[4.8cqw] top-[87cqh] italic"
+          style={{ color: T.muted, fontFamily: T.serif, fontSize: 'clamp(17px, 1.15cqw, 21px)' }}
         >
           {slide.principle}
         </motion.div>
@@ -4093,19 +4093,19 @@ const HarnessActionVariant = ({ slide }) => {
       <Marker slide={slide}>{slide.marker}</Marker>
       <JobSpine activeKey={slide.spineActive} />
 
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[4vh]" style={{ maxWidth: '88vw' }}>
-        <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(40px, 4vw, 64px)', fontWeight: 520 }}>
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[4cqh]" style={{ maxWidth: '88cqw' }}>
+        <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(40px, 4cqw, 64px)', fontWeight: 520 }}>
           <PartText parts={slide.parts} />
         </h1>
         {slide.subhead && (
-          <motion.div {...fade(0.34)} className="mt-1.5 italic" style={{ color: T.muted, fontSize: 'clamp(19px, 1.3vw, 22px)' }}>
+          <motion.div {...fade(0.34)} className="mt-1.5 italic" style={{ color: T.muted, fontSize: 'clamp(19px, 1.3cqw, 22px)' }}>
             {slide.subhead}
           </motion.div>
         )}
       </div>
 
       {/* Two-column: left = mechanics (the flow), right = a worked example */}
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[14vh] bottom-[22vh] grid grid-cols-[42%_1fr] gap-7 items-stretch">
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[14cqh] bottom-[22cqh] grid grid-cols-[42%_1fr] gap-7 items-stretch">
         {/* Left: The action pipeline (vertical flow) — top-aligned */}
         <Card delay={0.5} className="flex flex-col p-6">
           <div className="flex items-baseline gap-3">
@@ -4298,7 +4298,7 @@ const HarnessActionVariant = ({ slide }) => {
       {slide.bottomLine && (
         <motion.div
           {...fade(1.9)}
-          className="absolute left-[4.8vw] right-[4.8vw] top-[88vh] flex items-start gap-5"
+          className="absolute left-[4.8cqw] right-[4.8cqw] top-[88cqh] flex items-start gap-5"
         >
           {slide.bottomLineLabel && (
             <span
@@ -4315,7 +4315,7 @@ const HarnessActionVariant = ({ slide }) => {
               {slide.bottomLineLabel}
             </span>
           )}
-          <div style={{ fontSize: 'clamp(17px, 1.2vw, 21px)', fontWeight: 560, lineHeight: 1.3 }}>
+          <div style={{ fontSize: 'clamp(17px, 1.2cqw, 21px)', fontWeight: 560, lineHeight: 1.3 }}>
             {slide.bottomLine}
           </div>
         </motion.div>
@@ -4427,15 +4427,18 @@ const MemoryFlowField = ({ slide, sources, knowledgeLayers, actions }) => {
     if (!field || !core) return undefined;
 
     const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+    // The slide canvas is scaled with a transform, so screen rects are scaled too.
+    // Convert them back to the field's own layout pixels, which the SVG uses.
+    let unscale = 1;
     const relativeRect = (node, parentRect) => {
       const rect = node.getBoundingClientRect();
       return {
-        left: rect.left - parentRect.left,
-        right: rect.right - parentRect.left,
-        top: rect.top - parentRect.top,
-        bottom: rect.bottom - parentRect.top,
-        width: rect.width,
-        height: rect.height
+        left: (rect.left - parentRect.left) * unscale,
+        right: (rect.right - parentRect.left) * unscale,
+        top: (rect.top - parentRect.top) * unscale,
+        bottom: (rect.bottom - parentRect.top) * unscale,
+        width: rect.width * unscale,
+        height: rect.height * unscale
       };
     };
     const curvedPath = (start, end) => {
@@ -4444,6 +4447,7 @@ const MemoryFlowField = ({ slide, sources, knowledgeLayers, actions }) => {
     };
     const measure = () => {
       const parentRect = field.getBoundingClientRect();
+      unscale = parentRect.width ? field.offsetWidth / parentRect.width : 1;
       const coreRect = relativeRect(core, parentRect);
       const nextSourcePaths = sourceRefs.current
         .filter(Boolean)
@@ -4468,8 +4472,8 @@ const MemoryFlowField = ({ slide, sources, knowledgeLayers, actions }) => {
           return curvedPath(start, end);
         });
       setFlow({
-        width: parentRect.width,
-        height: parentRect.height,
+        width: field.offsetWidth,
+        height: field.offsetHeight,
         sourcePaths: nextSourcePaths,
         actionPaths: nextActionPaths
       });
@@ -4691,12 +4695,12 @@ const HarnessMemoryArchitectureVariant = ({ slide }) => {
       <JobSpine activeKey={slide.hideSpine ? null : slide.spineActive} />
       <div className="absolute inset-0" style={{ fontFamily: T.serif }}>
         {/* Title */}
-        <div className={`absolute left-[4.8vw] right-[4.8vw] ${isCitizenAudience(slide) ? 'top-[3.5vh]' : 'top-[5.8vh]'}`} style={{ maxWidth: '82vw' }}>
-          <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(38px, 3.6vw, 58px)', fontWeight: 520 }}>
+        <div className={`absolute left-[4.8cqw] right-[4.8cqw] ${isCitizenAudience(slide) ? 'top-[3.5cqh]' : 'top-[5.8cqh]'}`} style={{ maxWidth: '82cqw' }}>
+          <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(38px, 3.6cqw, 58px)', fontWeight: 520 }}>
             <PartText parts={slide.parts} />
           </h1>
           {slide.subhead && (
-            <motion.div {...fade(0.38)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(18px, 1.2vw, 21px)' }}>
+            <motion.div {...fade(0.38)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(18px, 1.2cqw, 21px)' }}>
               {slide.subhead}
             </motion.div>
           )}
@@ -4707,25 +4711,25 @@ const HarnessMemoryArchitectureVariant = ({ slide }) => {
                   {slide.bottomLineLabel}
                 </span>
               )}
-              <div style={{ fontSize: 'clamp(16px, 1.05vw, 19px)', fontWeight: 520, lineHeight: 1.25, maxWidth: '66vw' }}>
+              <div style={{ fontSize: 'clamp(16px, 1.05cqw, 19px)', fontWeight: 520, lineHeight: 1.25, maxWidth: '66cqw' }}>
                 {slide.bottomLine}
               </div>
             </motion.div>
           )}
         </div>
 
-        <div className="absolute left-[4.8vw] right-[4.8vw] top-[27vh] bottom-[35vh]">
+        <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[27cqh] bottom-[35cqh]">
           <MemoryFlowField slide={slide} sources={sources} knowledgeLayers={knowledgeLayers} actions={actions} />
         </div>
 
         {jobs.length > 0 && (
-          <div className="absolute left-[4.8vw] right-[4.8vw] bottom-[9vh] h-[14vh]">
+          <div className="absolute left-[4.8cqw] right-[4.8cqw] bottom-[9cqh] h-[14cqh]">
             <JobRhythmStrip jobs={jobs} />
           </div>
         )}
 
         {(slide.models || []).length > 0 && (
-          <div className="absolute left-[4.8vw] right-[4.8vw] bottom-[16.5vh] h-[4vh]">
+          <div className="absolute left-[4.8cqw] right-[4.8cqw] bottom-[16.5cqh] h-[4cqh]">
             <ModelFleetStrip models={slide.models} caption={slide.modelsCaption} />
           </div>
         )}
@@ -4873,19 +4877,19 @@ const HarnessMemoryScaleVariant = ({ slide }) => {
       <Marker slide={slide}>{slide.marker}</Marker>
       <JobSpine activeKey={slide.hideSpine ? null : slide.spineActive} />
       <div className="absolute inset-0" style={{ fontFamily: T.serif }}>
-        <div className={`absolute left-[4.8vw] right-[4.8vw] ${isCitizenAudience(slide) ? 'top-[4vh]' : 'top-[7.5vh]'}`} style={{ maxWidth: '84vw' }}>
-          <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(38px, 3.6vw, 58px)', fontWeight: 520 }}>
+        <div className={`absolute left-[4.8cqw] right-[4.8cqw] ${isCitizenAudience(slide) ? 'top-[4cqh]' : 'top-[7.5cqh]'}`} style={{ maxWidth: '84cqw' }}>
+          <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(38px, 3.6cqw, 58px)', fontWeight: 520 }}>
             <PartText parts={slide.parts} />
           </h1>
           {slide.subhead && (
-            <motion.div {...fade(0.38)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(18px, 1.2vw, 21px)' }}>
+            <motion.div {...fade(0.38)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(18px, 1.2cqw, 21px)' }}>
               {slide.subhead}
             </motion.div>
           )}
         </div>
 
         {stages.length > 0 ? (
-          <div className="absolute left-[4.8vw] right-[4.8vw] top-[25vh] bottom-[11vh]">
+          <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[25cqh] bottom-[11cqh]">
             <div className="grid h-[72%] grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch gap-4">
               {stages.map((stage, index) => (
                 <React.Fragment key={stage.label}>
@@ -4937,7 +4941,7 @@ const HarnessMemoryScaleVariant = ({ slide }) => {
             </motion.div>
           </div>
         ) : (
-          <div className="absolute left-[4.8vw] right-[4.8vw] top-[10.5vh] bottom-[7vh]">
+          <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[10.5cqh] bottom-[7cqh]">
             <motion.div {...fade(0.45)} className="relative grid h-full grid-cols-[62%_1fr] gap-5">
               <TierConnectorLines tiers={tiers} />
               <div className="relative z-10">
@@ -4968,19 +4972,19 @@ const HarnessPerformanceReviewVariant = ({ slide }) => {
       <JobSpine activeKey={slide.hideSpine ? null : slide.spineActive} />
       <div className="absolute inset-0" style={{ fontFamily: T.serif }}>
         {/* Title */}
-        <div className={`absolute left-[4.8vw] right-[4.8vw] ${isCitizenAudience(slide) ? 'top-[4vh]' : 'top-[8.3vh]'}`} style={{ maxWidth: '74vw' }}>
-          <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(38px, 3.6vw, 58px)', fontWeight: 520 }}>
+        <div className={`absolute left-[4.8cqw] right-[4.8cqw] ${isCitizenAudience(slide) ? 'top-[4cqh]' : 'top-[8.3cqh]'}`} style={{ maxWidth: '74cqw' }}>
+          <h1 className="leading-[0.98]" style={{ fontSize: 'clamp(38px, 3.6cqw, 58px)', fontWeight: 520 }}>
             <PartText parts={slide.parts} />
           </h1>
           {slide.subhead && (
-            <motion.div {...fade(0.38)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(18px, 1.2vw, 21px)' }}>
+            <motion.div {...fade(0.38)} className="mt-2 italic" style={{ color: T.muted, fontSize: 'clamp(18px, 1.2cqw, 21px)' }}>
               {slide.subhead}
             </motion.div>
           )}
         </div>
 
         {/* Two-column: video + steps */}
-        <div className="absolute left-[4.8vw] right-[4.8vw] top-[22vh] bottom-[14vh] grid grid-cols-[1.15fr_0.85fr] gap-5 items-stretch">
+        <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[22cqh] bottom-[14cqh] grid grid-cols-[1.15fr_0.85fr] gap-5 items-stretch">
           {/* Video */}
           <Card delay={0.45} className="overflow-hidden p-0 flex items-center justify-center" style={{ background: '#0a0a0a' }}>
             {slide.videoSrc ? (
@@ -5030,13 +5034,13 @@ const HarnessPerformanceReviewVariant = ({ slide }) => {
 
         {/* Bottom line */}
         {slide.bottomLine && (
-          <motion.div {...fade(1.1)} className="absolute left-[4.8vw] right-[4.8vw] bottom-[4vh] flex items-center gap-3" style={{ color: T.ink, fontFamily: T.serif }}>
+          <motion.div {...fade(1.1)} className="absolute left-[4.8cqw] right-[4.8cqw] bottom-[4cqh] flex items-center gap-3" style={{ color: T.ink, fontFamily: T.serif }}>
             {slide.bottomLineLabel && (
               <span className="shrink-0 rounded-full px-3 py-1" style={{ background: T.coralDark, fontSize: 13, color: '#fff', fontFamily: T.mono, fontWeight: 800, letterSpacing: '0.22em', whiteSpace: 'nowrap' }}>
                 {slide.bottomLineLabel}
               </span>
             )}
-            <div style={{ fontSize: 'clamp(16px, 1.1vw, 20px)', fontWeight: 520, lineHeight: 1.3 }}>
+            <div style={{ fontSize: 'clamp(16px, 1.1cqw, 20px)', fontWeight: 520, lineHeight: 1.3 }}>
               {slide.bottomLine}
             </div>
           </motion.div>
@@ -5051,8 +5055,8 @@ const HarnessContextLayersVariant = ({ slide }) => {
 
   return (
     <Shell>
-      <Header slide={slide} maxWidth="74vw" titleFontSize="clamp(38px, 3.3vw, 54px)" />
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[25vh] bottom-[11vh]">
+      <Header slide={slide} maxWidth="74cqw" titleFontSize="clamp(38px, 3.3cqw, 54px)" />
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[25cqh] bottom-[11cqh]">
         <div className="grid h-[76%] grid-cols-2 gap-4">
           {layers.map((layer, index) => (
             <Card key={layer.label} delay={0.42 + index * 0.1} className="grid grid-cols-[auto_1fr] gap-4 p-5" style={{ borderLeftWidth: 6, borderLeftColor: layer.color }}>
@@ -5096,8 +5100,8 @@ const HarnessMemoryActionLoopVariant = ({ slide }) => {
 
   return (
     <Shell>
-      <Header slide={slide} maxWidth="88vw" titleFontSize="clamp(40px, 3.7vw, 60px)" />
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[28vh] bottom-[12vh]">
+      <Header slide={slide} maxWidth="88cqw" titleFontSize="clamp(40px, 3.7cqw, 60px)" />
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[28cqh] bottom-[12cqh]">
         <div className="grid grid-cols-7 items-stretch gap-2">
           {steps.map((step, index) => (
             <motion.div key={step.label} {...fade(0.42 + index * 0.09, 6)} className="relative">
@@ -5144,8 +5148,8 @@ const HarnessMemoryHealthVariant = ({ slide }) => {
 
   return (
     <Shell>
-      <Header slide={slide} maxWidth="88vw" titleFontSize="clamp(40px, 3.7vw, 60px)" />
-      <div className="absolute left-[4.8vw] right-[4.8vw] top-[25vh] bottom-[10vh]">
+      <Header slide={slide} maxWidth="88cqw" titleFontSize="clamp(40px, 3.7cqw, 60px)" />
+      <div className="absolute left-[4.8cqw] right-[4.8cqw] top-[25cqh] bottom-[10cqh]">
         <div className="grid grid-cols-3 gap-3">
           {signals.map((signal, index) => (
             <Card key={signal.label} delay={0.42 + index * 0.07} className="px-5 py-4" style={{ borderLeftWidth: 5, borderLeftColor: signal.color }}>

@@ -102,3 +102,12 @@ This repo is under `~/Documents` (iCloud Drive). Evicted "dataless" files hang a
 ## Harness release inventory
 
 - The Tech Community `techcom-governance` permalink now renders `harness-release-catalog`. `src/data/harnessReleaseCatalog.js` owns the versioned plugin, skill, and grouped feature inventory, with per-item sources and channel availability. `harnessReleaseHighlights` selects the key capabilities for a static one-page view. `HarnessReleaseCatalog.jsx` and its scoped CSS show all three groups together with component icons and release labels; Ideas means suggestions for using the Harness. Commons skills are optional and update independently of the app. Campus-provided skills, including hosting readiness, use a separate availability value and badge; they are managed independently of the app release and must not be described as bundled with Stable or Nightly. Preserve the release tags and comparison date when refreshing the inventory.
+
+## Shared slide canvas (December 2026)
+
+- `src/components/DeckFitCanvas.jsx` renders a slide on a logical canvas 900px tall whose width follows the window's shape (16:10 through ultrawide; portrait screens letterbox at 16:10) and scales it uniformly, so a slide looks the same on a 1920×1080 projector, a laptop, or a short browser window. The canvas is a CSS size container: inside it, `cqw`/`cqh` replace `vw`/`vh`.
+- `Slide.jsx` decides per slide (`getSlideFitMode`): `harness-definition` diagrams always use the canvas (on phones they show as an intact miniature slide), except `harness-components-framework`, which keeps its phone reading layout. All other legacy layouts use the canvas at 1024px and wider and keep their responsive phone reading flow below that. Navy framework layouts (`cabinet-*`, `harness-release-catalog`, `smt-work`) and full-bleed `video` slides fit themselves and are unchanged.
+- Author new legacy-layout and diagram sizes in `cqw`/`cqh`, not `vw`/`vh`. Outside a canvas (phones) those units fall back to the viewport.
+- The short-window CSS zoom rules in `index.css` no longer apply to canvas slides; they only affect slides that size natively.
+- `MemoryFlowField` divides measured rects by the canvas scale before drawing its connector paths; any new component that measures DOM rects must do the same.
+- Legacy footers show "UC SAN DIEGO" only; they previously printed the internal slide id (for example "| 21.5"), which read as a broken page number.

@@ -1,0 +1,14 @@
+.deck-fit-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.deck-fit-canvas__content {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  container-type: size;
+}
