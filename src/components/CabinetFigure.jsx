@@ -1,3 +1,4 @@
+import insightsAnswerPipeline from '../assets/figures/insights-answer-pipeline.svg?raw';
 import toolsLandscape from '../assets/figures/tools-landscape.svg?raw';
 import parasolTransition from '../assets/figures/parasol-transition.svg?raw';
 import computeAndModels from '../assets/figures/compute-and-models.svg?raw';
@@ -9,6 +10,7 @@ import classPlannerUsage from '../assets/figures/class-planner-usage.svg?raw';
 
 // Diagrams are inlined (not <img>) so they render in the deck's Teko and Roboto fonts.
 const FIGURES = {
+  'insights-answer-pipeline': insightsAnswerPipeline,
   'tools-landscape': toolsLandscape,
   'parasol-transition': parasolTransition,
   'compute-and-models': computeAndModels,

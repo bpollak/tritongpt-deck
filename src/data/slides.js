@@ -13760,5 +13760,384 @@ export const slides = [
       "ir-demo"
     ],
     "managerSection": "IR report demonstration"
+  },
+  {
+    "id": 5801,
+    "slug": "brief-stewards-title",
+    "type": "title",
+    "layout": "title-hero",
+    "content": [],
+    "title": "TritonAI Insights and the Data Platform",
+    "subtitle": "What Insights does today, where our data platform is headed, and where data stewards come in",
+    "conference": "Council of Data Stewards · December 1, 2026",
+    "arc": [
+      {
+        "label": "Insights today",
+        "note": "Most answers are prepared in advance from exported report data"
+      },
+      {
+        "label": "The data platform",
+        "note": "What we run now and what we are evaluating"
+      },
+      {
+        "label": "Governance",
+        "note": "Stewards guide how data may be used"
+      }
+    ],
+    "durationSeconds": 15,
+    "speakerNotes": "Fifteen seconds. Two topics today: a short look at how TritonAI Insights works, and then where our data technology is headed and how governance fits.",
+    "audiences": [
+      "data-stewards-brief"
+    ],
+    "managerSection": "Council of Data Stewards (compact)"
+  },
+  {
+    "id": 5802,
+    "slug": "brief-stewards-why-and-what",
+    "type": "content",
+    "layout": "cabinet-outline",
+    "title": "Why we built it, and what it is",
+    "subtitle": "Leadership asked whether AI could make campus data more approachable. The answers are already in our reports; discoverability is the challenge.",
+    "content": [],
+    "columns": [
+      {
+        "label": "Why we built it",
+        "compact": true,
+        "items": [
+          {
+            "icon": "Users",
+            "heading": "Leadership asked",
+            "text": "Could AI make campus data more approachable, and answer questions the way dashboards and reports set out to?"
+          },
+          {
+            "icon": "FolderOpen",
+            "heading": "The answers are already there",
+            "text": "So many reports are linked from the Business Analytics Hub, and they already answer the questions people have."
+          },
+          {
+            "icon": "Lightbulb",
+            "heading": "Discoverability is the challenge",
+            "text": "Knowing which report holds the answer, and where to find it, is the hard part."
+          }
+        ]
+      },
+      {
+        "label": "What it is",
+        "compact": true,
+        "items": [
+          {
+            "icon": "MessageSquare",
+            "heading": "One way to discover that data",
+            "text": "It brings forward data from the reports already there, as answers to the questions people ask."
+          },
+          {
+            "icon": "ListChecks",
+            "heading": "A fixed list of questions",
+            "text": "Research, Finance, Workforce, Students, Rankings and Across domains."
+          }
+        ]
+      },
+      {
+        "label": "Who and where",
+        "compact": true,
+        "items": [
+          {
+            "icon": "ShieldCheck",
+            "heading": "The Chancellor’s Office",
+            "text": "It has access and has been reviewing and using it. These are people who should have access to all campus data."
+          },
+          {
+            "icon": "Server",
+            "heading": "On campus, behind single sign-on",
+            "text": "The application and the AI model both run at UC San Diego."
+          }
+        ]
+      }
+    ],
+    "section": {
+      "part": 1,
+      "total": 2,
+      "label": "TritonAI Insights"
+    },
+    "durationSeconds": 90,
+    "speakerNotes": "About a minute and a half, in your own words. Leadership asked us to look at making campus data more approachable, and whether AI could do what dashboards and reports are meant to do, which is answer questions, especially at a leadership level. Then go straight to the reports. We have so many reports linked off the Business Analytics Hub, and the answers to the questions people have are already in them. The challenge is discoverability: knowing which report holds the answer and where to find it. Insights is one way to discover the data that is on the reports already there. One thing we learned early is that leaders did not always know which question to ask, so a list of prepared questions gave them somewhere to start. What it is today: a fixed list of questions across six areas, built on data exported from those reports. Who has it: the Chancellor's Office has access and has been reviewing and using it. These are people who should have access to all of the data on the campus. It sits behind campus single sign-on, and both the application and the AI model run on campus.",
+    "audiences": [
+      "data-stewards-brief"
+    ],
+    "managerSection": "Council of Data Stewards (compact)"
+  },
+  {
+    "id": 5803,
+    "slug": "brief-stewards-path-of-a-question",
+    "type": "content",
+    "layout": "cabinet-outline",
+    "title": "What happens when a question is asked",
+    "subtitle": "For most listed questions a stored answer opens and no AI runs. Otherwise the AI writes a read-only query, and every figure is traced.",
+    "content": [],
+    "figure": {
+      "id": "insights-answer-pipeline",
+      "alt": "Flow of a question. First check: is there a stored answer for this exact question. Yes, 84 percent of listed questions: the stored answer opens and no AI runs. No, 12 percent: the AI writes a read-only query, the query runs on the data warehouse or the dated copies, the AI explains the result, and every figure is traced before text is shown. Other, 4 percent."
+    },
+    "section": {
+      "part": 1,
+      "total": 2,
+      "label": "TritonAI Insights"
+    },
+    "durationSeconds": 75,
+    "speakerNotes": "About 75 seconds. Walk it left to right. A question is asked, and the first thing the site does is check for a stored answer to that exact question. For 84 percent of the listed questions there is one: it opens, no AI runs, and everyone sees the same answer. Those stored answers were prepared ahead of time from exported data, and be precise about that with this group: Insights does not connect to the reports. It holds data exported from them on a known date: the output of Cognos reports and Tableau workbooks, extracts taken directly from governed Activity Hub data sources, and public publications. The lower path is the 12 percent with no stored answer. The AI writes a read-only query, or uses one fixed in advance; the query runs against the data warehouse or the dated copies; the AI explains the result; and the text is shown only if every number matches the query results. If one does not, the written answer is withheld and only the table is shown. The gold AI markers are the point for this group: the AI writes queries and explanations. It does not define measures and it cannot change data. The last 4 percent are other cases where the site does not have what it needs to answer. On testing, describe the process, not a date: an AI agent tests the site end to end, signed in the way a user is. It asks every listed question, traces each figure in the answer to its query results, checks the tables and charts against the rows behind them, recomputes the stored answers live to see that they still come out the same, and flags any mismatch for a person to review.",
+    "audiences": [
+      "data-stewards-brief"
+    ],
+    "managerSection": "Council of Data Stewards (compact)"
+  },
+  {
+    "id": 5808,
+    "slug": "brief-stewards-gaps-and-invitation",
+    "type": "content",
+    "layout": "cabinet-outline",
+    "title": "Known gaps, and an invitation to verify",
+    "subtitle": "This works for a fixed list of questions. It has gaps, so we are keeping it contained while it is verified.",
+    "content": [],
+    "compact": true,
+    "columns": [
+      {
+        "label": "Known issues and gaps",
+        "compact": true,
+        "items": [
+          {
+            "icon": "Clock",
+            "heading": "The data is a dated export",
+            "text": "Refreshing it means exporting again by hand and rechecking the answers."
+          },
+          {
+            "icon": "Scale",
+            "heading": "Some measure logic is rebuilt",
+            "text": "The export carries the report’s output. Anything computed beyond it follows Insights’ own rules."
+          },
+          {
+            "icon": "Database",
+            "heading": "Live answers are not yet confirmed",
+            "text": "Warehouse queries are not yet matched line by line to the Cognos reports."
+          },
+          {
+            "icon": "Users",
+            "heading": "One level of access",
+            "text": "Everyone granted an area sees the same data. Per-person report filters are not applied."
+          }
+        ]
+      },
+      {
+        "label": "Why it is hard to scale",
+        "compact": true,
+        "items": [
+          {
+            "icon": "ListChecks",
+            "heading": "Every answer is built by hand",
+            "text": "Each question is written, sourced, checked and stored one at a time."
+          },
+          {
+            "icon": "BookOpen",
+            "heading": "The rules are written by hand",
+            "text": "Each area has a long rule book that someone has to keep current."
+          },
+          {
+            "icon": "CircleDot",
+            "heading": "Typed questions are not reviewed",
+            "text": "Figures are traced, but an AI-written query can still read the data wrong."
+          },
+          {
+            "icon": "Tags",
+            "heading": "No shared definitions to draw on",
+            "text": "No single place gives a field’s meaning, owner or refresh date."
+          }
+        ]
+      },
+      {
+        "label": "What we are asking of you",
+        "compact": true,
+        "items": [
+          {
+            "icon": "MousePointerClick",
+            "heading": "Verify what is in it today",
+            "text": "Check the answers in your area against what you know to be right."
+          },
+          {
+            "icon": "Lightbulb",
+            "heading": "Flag anomalies and issues",
+            "text": "Tell us where a number, a label or a definition looks wrong in this version."
+          },
+          {
+            "icon": "ShieldCheck",
+            "heading": "We are keeping it contained",
+            "text": "It stays limited in scope and audience while it is verified."
+          }
+        ]
+      }
+    ],
+    "note": "Stewards who verify it are given access to their own area only.",
+    "section": {
+      "part": 1,
+      "total": 2,
+      "label": "TritonAI Insights"
+    },
+    "durationSeconds": 90,
+    "speakerNotes": "About a minute and a half. Be direct about the gaps; this group will find them anyway. First, the data is a dated export: refreshing it means exporting again by hand and rechecking every answer. Second, the export carries the report's output, and anything computed beyond that follows rules written for Insights, so a measure can drift from the report's own definition. Third, the answers that query the warehouse live are not yet matched line by line to the Cognos reports. Fourth, everyone granted an area sees the same data; the per-person filters of a Cognos report are not applied. Then why it is hard to scale: every answer is built by hand, one question at a time; each area has a long written rule book that has to be kept current; a question someone types is traced figure by figure but has not been reviewed, and an AI-written query can still read the data wrong, which happened once in our November 30 test; and there is no single place to get a field's meaning, owner or refresh date. Then the ask, and keep it narrow. We are not asking the stewards what should go into it. We are asking them to verify what is in it today: check the answers in their own areas against what they know to be right, and flag any anomalies or issues they see in this version. Say plainly that we are keeping it contained for now, limited in scope and in audience, while it is verified. Stewards who verify it get access to their own area only.",
+    "audiences": [
+      "data-stewards-brief"
+    ],
+    "managerSection": "Council of Data Stewards (compact)"
+  },
+  {
+    "id": 5804,
+    "slug": "brief-stewards-data-platform",
+    "type": "content",
+    "layout": "cabinet-outline",
+    "title": "Our data platform: today and what we are evaluating",
+    "subtitle": "Seven data products, each with a different job. All are on the table as we look at our architecture in 2027.",
+    "content": [],
+    "compact": true,
+    "impactTable": {
+      "headers": [
+        "Data product",
+        "Status",
+        "Where it is headed"
+      ],
+      "rows": [
+        {
+          "name": "Data warehouse: SAP HANA",
+          "what": "SAP’s in-memory database in AWS. Home of the Activity Hubs.",
+          "status": "In use",
+          "tone": "live",
+          "impact": "Evaluating HANA RISE",
+          "basis": "SAP’s cloud-hosted version. Licensing changes arrive in 2028."
+        },
+        {
+          "name": "Databricks",
+          "what": "A data and AI platform on open formats in our own cloud.",
+          "status": "Evaluating",
+          "tone": "pilot",
+          "impact": "A measured move over time",
+          "basis": "Proof of technology running. Aims: efficiency, a data mesh, scaling AI."
+        },
+        {
+          "name": "Operational data store: Materialize",
+          "what": "Streaming database for live operational data, including TSS.",
+          "status": "In use",
+          "tone": "live",
+          "impact": "Its future is under review",
+          "basis": "What it should hold, and how it fits with the warehouse."
+        },
+        {
+          "name": "Integration: Kafka, NiFi, Airflow",
+          "what": "Moves data between source systems and the warehouse.",
+          "status": "In use",
+          "tone": "live",
+          "impact": "Reviewed with the data store and warehouse",
+          "basis": "Part of the 2027 architecture review."
+        },
+        {
+          "name": "API platform: WSO2",
+          "what": "The gateway applications use to request data.",
+          "status": "In use",
+          "tone": "live",
+          "impact": "Renewed for three years",
+          "basis": "Part of the 2027 architecture review."
+        },
+        {
+          "name": "Reporting: Cognos",
+          "what": "Campus reporting on the Activity Hubs.",
+          "status": "In use",
+          "tone": "live",
+          "impact": "Renewing on-premises for a year",
+          "basis": "A cloud move is considered after that."
+        },
+        {
+          "name": "Reporting: Tableau",
+          "what": "Dashboards and visual reporting on the Activity Hubs.",
+          "status": "In use",
+          "tone": "live",
+          "impact": "Capacity under review",
+          "basis": "A high-availability setup is being priced."
+        }
+      ]
+    },
+    "section": {
+      "part": 2,
+      "total": 2,
+      "label": "Data platform and governance"
+    },
+    "durationSeconds": 120,
+    "speakerNotes": "About two minutes. Give each product one sentence on what it is, then where it is headed. HANA is our data warehouse today: SAP's in-memory database, hosted in AWS, and the home of the Activity Hubs that Cognos and Tableau report from. Licensing changes are coming in 2028, so we are evaluating HANA RISE, the cloud-hosted version that SAP runs as a subscription. It is the same database, so the Activity Hub views and the reports built on them would carry over. We are getting quotes and will run a proof of technology. Databricks is a data and AI platform. It keeps data in open formats in our own cloud storage and has a governance catalog built in. We have been running a proof of technology on it, and what we are considering is a measured move over time, not all at once: to build things more efficiently, to support more of a data mesh, where each domain owns and publishes its own data, and to scale AI inside that environment. Materialize is our operational data store. It is a streaming database that keeps current operational data up to date as the source systems change; it has been used heavily for integrations with the student system, TSS, and we are looking at what its future is. Kafka, NiFi and Airflow are the integration layer: they move data between the source systems, the operational data store and the warehouse, and they are reviewed alongside those. WSO2 is our API platform, the gateway applications go through to request data, and it checks who is asking before anything is returned. It is renewed for another three years. On the reporting side, Cognos is renewing on-premises for another year, with a cloud move considered after that, and Tableau is running at capacity, so a high-availability setup is being priced. Confirm those two statuses before the meeting; they come from notes dated November 20 to 24. Nothing here is final. Keep prices and vendor terms out of this room. If asked for scale, these are planning estimates only: about 20 source systems feed the warehouse, with roughly 4,000 report users and about 4,500 reports.",
+    "audiences": [
+      "data-stewards-brief"
+    ],
+    "managerSection": "Council of Data Stewards (compact)"
+  },
+  {
+    "id": 5805,
+    "slug": "brief-stewards-governance",
+    "type": "content",
+    "layout": "cabinet-outline",
+    "title": "Governance: where data stewards come in",
+    "subtitle": "Each data product does a different job. The guidance on how data may be used should come from its stewards.",
+    "content": [],
+    "columns": [
+      {
+        "label": "The question",
+        "items": [
+          {
+            "icon": "Shapes",
+            "heading": "Different products, different jobs",
+            "text": "A warehouse, an operational data store, an API layer and AI tools each need rules that fit what they are for."
+          },
+          {
+            "icon": "Network",
+            "heading": "One approach across all of them",
+            "text": "Governance that carries across the products, not a separate answer for each."
+          }
+        ]
+      },
+      {
+        "label": "The role of stewards",
+        "items": [
+          {
+            "icon": "ShieldCheck",
+            "heading": "Guidance on use cases for data access",
+            "text": "What a data set may be used for, and by whom."
+          },
+          {
+            "icon": "Scale",
+            "heading": "One definition per measure",
+            "text": "Where two reports disagree, a single agreed definition."
+          }
+        ]
+      },
+      {
+        "label": "The role of ITS",
+        "items": [
+          {
+            "icon": "Database",
+            "heading": "Build the guidance into the platforms",
+            "text": "Apply it consistently in each product. ITS does not decide it."
+          },
+          {
+            "icon": "Clock",
+            "heading": "Part of the data strategy",
+            "text": "Governance is built into the 2027 architecture work, not added afterward."
+          }
+        ]
+      }
+    ],
+    "section": {
+      "part": 2,
+      "total": 2,
+      "label": "Data platform and governance"
+    },
+    "durationSeconds": 90,
+    "speakerNotes": "About a minute and a half, then discussion. The question we are working on: how do we provide overarching data governance across each of these products, based on what each is designed to do? A warehouse, an operational data store, an API layer and AI tools are not governed the same way. Our view is that the guidance on use cases for data access should come from the data stewards, and that ITS should build that guidance into the platforms as part of the overall data strategy, not decide it. Insights is a small example of why this matters: where two campus reports define a measure differently, it can only name the one it used, and it has nowhere authoritative to get a single definition. Close by asking what the council would want from ITS as this architecture work takes shape in 2027.",
+    "audiences": [
+      "data-stewards-brief"
+    ],
+    "managerSection": "Council of Data Stewards (compact)"
   }
 ];

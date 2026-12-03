@@ -369,3 +369,14 @@
   font-family: Teko, 'Arial Narrow', sans-serif !important;
   font-weight: 600;
 }
+
+/* Compact impact tables: a slide that sets both `compact` and `impactTable` (the Data Stewards view) fits eight rows. */
+.cabinet-framework-canvas .cabinet-canvas-content .cabinet-framework-slide--compact:has(.cabinet-impact) > h1 { font-size: 48px; margin-bottom: 2px; }
+.cabinet-framework-canvas .cabinet-canvas-content .cabinet-framework-slide--compact .cabinet-impact .cabinet-framework-takeaway { font-size: 20px; margin-bottom: 6px; }
+.cabinet-framework-canvas .cabinet-canvas-content .cabinet-framework-slide--compact .cabinet-impact .cabinet-impact-table tbody th,
+.cabinet-framework-canvas .cabinet-canvas-content .cabinet-framework-slide--compact .cabinet-impact .cabinet-impact-table tbody td { padding-top: 6px; padding-bottom: 6px; }
+.cabinet-framework-canvas .cabinet-canvas-content .cabinet-framework-slide--compact .cabinet-impact .cabinet-impact-table tbody th strong,
+.cabinet-framework-canvas .cabinet-canvas-content .cabinet-framework-slide--compact .cabinet-impact .cabinet-impact-figure { font-size: 21px; }
+.cabinet-framework-canvas .cabinet-canvas-content .cabinet-framework-slide--compact .cabinet-impact .cabinet-impact-table tbody th span,
+.cabinet-framework-canvas .cabinet-canvas-content .cabinet-framework-slide--compact .cabinet-impact .cabinet-impact-table tbody td span:not(.cabinet-impact-status) { font-size: 14px; margin-top: 1px; }
+.cabinet-framework-canvas .cabinet-canvas-content .cabinet-framework-slide--compact .cabinet-impact .cabinet-impact-status { font-size: 13px; }

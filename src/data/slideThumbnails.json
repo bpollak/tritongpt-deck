@@ -1,5 +1,5 @@
 {
-  "rendererKey": "c1b4d8346e74ce9f9474a97a731956bdb2f7c1109f2809fd78d5900782b88e9c",
+  "rendererKey": "51b4e71900525a64729e0aba6f3662abf13b357f951e5f3732ae6539f78fdce2",
   "slides": {
     "lmu-title": {
       "contentKey": "9a077d6c21e79ac0",
@@ -820,6 +820,30 @@
     "co-thank-you": {
       "contentKey": "1cb6723668f08362",
       "src": "/slide-thumbnails/co-thank-you-1cb6723668f08362-c1b4d834.jpg"
+    },
+    "brief-stewards-title": {
+      "contentKey": "8308a7e095fb95b9",
+      "src": "/slide-thumbnails/brief-stewards-title-8308a7e095fb95b9-51b4e719.jpg"
+    },
+    "brief-stewards-why-and-what": {
+      "contentKey": "6a8cf3f4f6617084",
+      "src": "/slide-thumbnails/brief-stewards-why-and-what-6a8cf3f4f6617084-51b4e719.jpg"
+    },
+    "brief-stewards-path-of-a-question": {
+      "contentKey": "009d4051b5cedf15",
+      "src": "/slide-thumbnails/brief-stewards-path-of-a-question-009d4051b5cedf15-51b4e719.jpg"
+    },
+    "brief-stewards-gaps-and-invitation": {
+      "contentKey": "cbc820c09c0d29f7",
+      "src": "/slide-thumbnails/brief-stewards-gaps-and-invitation-cbc820c09c0d29f7-51b4e719.jpg"
+    },
+    "brief-stewards-data-platform": {
+      "contentKey": "2e6b8a442a97d38d",
+      "src": "/slide-thumbnails/brief-stewards-data-platform-2e6b8a442a97d38d-51b4e719.jpg"
+    },
+    "brief-stewards-governance": {
+      "contentKey": "461ec63711399876",
+      "src": "/slide-thumbnails/brief-stewards-governance-461ec63711399876-51b4e719.jpg"
     }
   }
 }

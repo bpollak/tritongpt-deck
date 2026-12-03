@@ -204,7 +204,13 @@ export const slideManagerState = {
     "co-what-you-can-do",
     "co-hosting",
     "co-in-your-control",
-    "co-thank-you"
+    "co-thank-you",
+    "brief-stewards-title",
+    "brief-stewards-why-and-what",
+    "brief-stewards-path-of-a-question",
+    "brief-stewards-gaps-and-invitation",
+    "brief-stewards-data-platform",
+    "brief-stewards-governance"
   ],
   "removed": [
     "techcom-mobile-demo",
@@ -1110,6 +1116,24 @@ export const slideManagerState = {
     ],
     "irdemo-pick-a-report": [
       "ir-demo"
+    ],
+    "brief-stewards-title": [
+      "data-stewards-brief"
+    ],
+    "brief-stewards-why-and-what": [
+      "data-stewards-brief"
+    ],
+    "brief-stewards-path-of-a-question": [
+      "data-stewards-brief"
+    ],
+    "brief-stewards-gaps-and-invitation": [
+      "data-stewards-brief"
+    ],
+    "brief-stewards-data-platform": [
+      "data-stewards-brief"
+    ],
+    "brief-stewards-governance": [
+      "data-stewards-brief"
     ]
   }
 };

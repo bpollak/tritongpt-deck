@@ -1,0 +1,76 @@
+<svg viewBox="0 0 1600 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" font-family="Roboto, Arial, sans-serif">
+<rect x="20" y="40" width="44" height="24" rx="12" fill="#FFCD00"/>
+<text x="42" y="57" fill="#132a46" font-size="15" font-weight="700" text-anchor="middle">AI</text>
+<text x="76" y="58" fill="#c4d2df" font-size="17">marks where the AI model works.</text>
+<text x="20" y="90" fill="#c4d2df" font-size="17">It does not define measures or change data.</text>
+<rect x="20" y="190" width="230" height="150" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#00629B" stroke-width="2"/>
+<text x="40" y="224" fill="#00C6D7" font-size="15" letter-spacing="1.5">START</text>
+<text x="40" y="272" fill="#ffffff" font-size="40" font-family="Teko, sans-serif">A QUESTION</text>
+<text x="40" y="304" fill="#ffffff" font-size="19" font-weight="700">is asked</text>
+<path d="M 250 265 H 282" stroke="#00C6D7" stroke-width="4"/>
+<polygon points="300,265 280,254 280,276" fill="#00C6D7"/>
+<rect x="300" y="190" width="270" height="150" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#00C6D7" stroke-width="2"/>
+<text x="435" y="224" fill="#00C6D7" font-size="15" text-anchor="middle" letter-spacing="1.5">FIRST CHECK</text>
+<text x="435" y="272" fill="#ffffff" font-size="40" font-family="Teko, sans-serif" text-anchor="middle">STORED ANSWER?</text>
+<text x="435" y="304" fill="#c4d2df" font-size="17" text-anchor="middle">For this exact question</text>
+<path d="M 570 245 H 605 V 125 H 622" fill="none" stroke="#FFCD00" stroke-width="4"/>
+<polygon points="640,125 620,114 620,136" fill="#FFCD00"/>
+<text x="588" y="236" fill="#FFCD00" font-size="15" font-weight="700" text-anchor="middle">YES</text>
+<rect x="640" y="40" width="940" height="170" rx="14" fill="#FFCD00" fill-opacity=".14" stroke="#FFCD00" stroke-width="3"/>
+<text x="668" y="164" fill="#ffffff" font-size="112" font-family="Teko, sans-serif">84%</text>
+<text x="884" y="86" fill="#ffffff" font-size="27" font-weight="700">The stored answer opens</text>
+<text x="884" y="120" fill="#ffffff" font-size="19">No AI runs at the click. The same answer opens for everyone.</text>
+<text x="884" y="152" fill="#c4d2df" font-size="18">Prepared and checked ahead of time from data that campus</text>
+<text x="884" y="178" fill="#c4d2df" font-size="18">reports generated.</text>
+<path d="M 570 285 H 605 V 370 H 622" fill="none" stroke="#00C6D7" stroke-width="4"/>
+<polygon points="640,370 620,359 620,381" fill="#00C6D7"/>
+<text x="588" y="308" fill="#00C6D7" font-size="15" font-weight="700" text-anchor="middle">NO</text>
+<rect x="640" y="270" width="210" height="200" rx="14" fill="#FFCD00" fill-opacity=".12" stroke="#FFCD00" stroke-width="3"/>
+<rect x="792" y="284" width="44" height="24" rx="12" fill="#FFCD00"/>
+<text x="814" y="301" fill="#132a46" font-size="15" font-weight="700" text-anchor="middle">AI</text>
+<text x="656" y="304" fill="#00C6D7" font-size="14" letter-spacing="1.2">12% · QUERIED</text>
+<text x="656" y="344" fill="#FFCD00" font-size="32" font-family="Teko, sans-serif">AI WRITES</text>
+<text x="656" y="376" fill="#FFCD00" font-size="32" font-family="Teko, sans-serif">A QUERY</text>
+<text x="656" y="406" fill="#ffffff" font-size="16">Read-only. For some</text>
+<text x="656" y="429" fill="#ffffff" font-size="16">questions the query is</text>
+<text x="656" y="452" fill="#ffffff" font-size="16">fixed in advance.</text>
+<rect x="883" y="270" width="210" height="200" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#00629B" stroke-width="2"/>
+<text x="899" y="304" fill="#00C6D7" font-size="14" letter-spacing="1.2">THEN</text>
+<text x="899" y="344" fill="#ffffff" font-size="32" font-family="Teko, sans-serif">THE QUERY</text>
+<text x="899" y="376" fill="#ffffff" font-size="32" font-family="Teko, sans-serif">RUNS</text>
+<text x="899" y="406" fill="#ffffff" font-size="16">On the data warehouse</text>
+<text x="899" y="429" fill="#ffffff" font-size="16">(HANA) or the dated</text>
+<text x="899" y="452" fill="#ffffff" font-size="16">copies.</text>
+<rect x="1127" y="270" width="210" height="200" rx="14" fill="#FFCD00" fill-opacity=".12" stroke="#FFCD00" stroke-width="3"/>
+<rect x="1279" y="284" width="44" height="24" rx="12" fill="#FFCD00"/>
+<text x="1301" y="301" fill="#132a46" font-size="15" font-weight="700" text-anchor="middle">AI</text>
+<text x="1143" y="304" fill="#00C6D7" font-size="14" letter-spacing="1.2">THEN</text>
+<text x="1143" y="344" fill="#FFCD00" font-size="32" font-family="Teko, sans-serif">AI EXPLAINS</text>
+<text x="1143" y="376" fill="#FFCD00" font-size="32" font-family="Teko, sans-serif">THE RESULT</text>
+<text x="1143" y="406" fill="#ffffff" font-size="16">In plain English, with</text>
+<text x="1143" y="429" fill="#ffffff" font-size="16">the table beside it.</text>
+<rect x="1370" y="270" width="210" height="200" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#00629B" stroke-width="2"/>
+<text x="1386" y="304" fill="#00C6D7" font-size="14" letter-spacing="1.2">BEFORE IT IS SHOWN</text>
+<text x="1386" y="344" fill="#ffffff" font-size="32" font-family="Teko, sans-serif">FIGURES ARE</text>
+<text x="1386" y="376" fill="#ffffff" font-size="32" font-family="Teko, sans-serif">TRACED</text>
+<text x="1386" y="406" fill="#ffffff" font-size="16">Text is shown only if</text>
+<text x="1386" y="429" fill="#ffffff" font-size="16">every number matches</text>
+<text x="1386" y="452" fill="#ffffff" font-size="16">the results.</text>
+<path d="M 850 370 H 865" stroke="#00C6D7" stroke-width="4"/>
+<polygon points="883,370 863,359 863,381" fill="#00C6D7"/>
+<path d="M 1093 370 H 1109" stroke="#00C6D7" stroke-width="4"/>
+<polygon points="1127,370 1107,359 1107,381" fill="#00C6D7"/>
+<path d="M 1337 370 H 1352" stroke="#00C6D7" stroke-width="4"/>
+<polygon points="1370,370 1350,359 1350,381" fill="#00C6D7"/>
+<text x="20" y="372" fill="#c4d2df" font-size="17">Other, 4%: the site lacks what it needs to answer.</text>
+<rect x="20" y="392" width="550" height="124" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#00629B" stroke-width="2"/>
+<text x="40" y="422" fill="#00C6D7" font-size="15" letter-spacing="1.5">WHERE THE DATA COMES FROM</text>
+<text x="40" y="450" fill="#ffffff" font-size="17" font-weight="700">Campus reports generate the data behind the answers.</text>
+<text x="40" y="476" fill="#c4d2df" font-size="16">Cognos reports and Tableau workbooks are run and their data</text>
+<text x="40" y="498" fill="#c4d2df" font-size="16">is exported on a known date. Answers are built from that data.</text>
+<rect x="640" y="488" width="940" height="118" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#00629B" stroke-width="2"/>
+<text x="660" y="516" fill="#00C6D7" font-size="15" letter-spacing="1.5">HOW IT IS TESTED</text>
+<text x="660" y="544" fill="#ffffff" font-size="17" font-weight="700">An AI agent tests the site end to end, signed in the way a user is.</text>
+<text x="660" y="568" fill="#c4d2df" font-size="16">It asks every listed question and traces each figure to its query results.</text>
+<text x="660" y="590" fill="#c4d2df" font-size="16">It checks tables and charts, recomputes stored answers live, and flags any mismatch for a person to review.</text>
+</svg>
