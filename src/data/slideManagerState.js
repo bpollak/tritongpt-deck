@@ -811,8 +811,7 @@ export const slideManagerState = {
       "senate-briefing-dec-2026"
     ],
     "cabinet-scale": [
-      "cabinet",
-      "senate-briefing-dec-2026"
+      "cabinet"
     ],
     "cabinet-asks-close": [
       "cabinet-backup"
@@ -847,8 +846,7 @@ export const slideManagerState = {
       "cabinet-backup"
     ],
     "cabinet-verticals-at-a-glance": [
-      "cabinet-backup",
-      "senate-briefing-dec-2026"
+      "cabinet-backup"
     ],
     "cabinet-department-builders": [
       "cabinet",
@@ -881,8 +879,7 @@ export const slideManagerState = {
       "smt"
     ],
     "smt-divider-mine": [
-      "smt",
-      "senate-briefing-dec-2026"
+      "smt"
     ],
     "smt-built-by-me": [
       "smt"
@@ -894,8 +891,7 @@ export const slideManagerState = {
       "smt"
     ],
     "smt-its-implications": [
-      "smt",
-      "senate-briefing-dec-2026"
+      "smt"
     ],
     "smt-divider-try": [
       "smt"
@@ -1121,8 +1117,7 @@ export const slideManagerState = {
       "ir-demo"
     ],
     "irdemo-run-of-show": [
-      "ir-demo",
-      "senate-briefing-dec-2026"
+      "ir-demo"
     ],
     "irdemo-how-it-works": [
       "ir-demo"
@@ -1166,16 +1161,11 @@ export const slideManagerState = {
         "cabinet-verticals-impact",
         "cabinet-transcript-matching-demo",
         "cabinet-contract-review-demo",
-        "cabinet-verticals-at-a-glance",
         "cabinet-verticals-roadmap",
-        "irdemo-run-of-show",
         "cabinet-harness-capabilities",
         "cabinet-harness-in-action",
         "cabinet-harness-automation-use-cases",
-        "smt-divider-mine",
         "cabinet-spa2-demo",
-        "smt-its-implications",
-        "cabinet-scale",
         "cabinet-sovereign-ai",
         "senate-product-or-gateway"
       ]
