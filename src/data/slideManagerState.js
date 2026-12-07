@@ -265,7 +265,8 @@ export const slideManagerState = {
       "cabinet"
     ],
     "cabinet-divider-harness": [
-      "cabinet"
+      "cabinet",
+      "senate-briefing-dec-2026"
     ],
     "cabinet-divider-verticals": [
       "cabinet-backup",
@@ -290,8 +291,7 @@ export const slideManagerState = {
       "smt"
     ],
     "cabinet-harness-automation-use-cases": [
-      "cabinet-backup",
-      "senate-briefing-dec-2026"
+      "cabinet-backup"
     ],
     "cabinet-servicenow-routing-demo": [
       "cabinet"
@@ -850,14 +850,16 @@ export const slideManagerState = {
     ],
     "cabinet-department-builders": [
       "cabinet",
-      "smt"
+      "smt",
+      "senate-briefing-dec-2026"
     ],
     "cabinet-inbox-priority-sorter": [
       "cabinet-backup"
     ],
     "cabinet-personal-productivity-list": [
       "cabinet",
-      "smt"
+      "smt",
+      "senate-briefing-dec-2026"
     ],
     "cabinet-spa2-demo": [
       "cabinet",
@@ -1111,7 +1113,8 @@ export const slideManagerState = {
       "senate-briefing-dec-2026"
     ],
     "senate-harness-features": [
-      "senate"
+      "senate",
+      "senate-briefing-dec-2026"
     ],
     "irdemo-title": [
       "ir-demo"
@@ -1164,10 +1167,13 @@ export const slideManagerState = {
         "cabinet-verticals-roadmap",
         "cabinet-harness-capabilities",
         "cabinet-harness-in-action",
-        "cabinet-harness-automation-use-cases",
         "cabinet-spa2-demo",
         "cabinet-sovereign-ai",
-        "senate-product-or-gateway"
+        "senate-product-or-gateway",
+        "cabinet-divider-harness",
+        "senate-harness-features",
+        "cabinet-personal-productivity-list",
+        "cabinet-department-builders"
       ]
     }
   ]
