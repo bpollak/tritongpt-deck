@@ -210,7 +210,12 @@ export const slideManagerState = {
     "brief-stewards-path-of-a-question",
     "brief-stewards-gaps-and-invitation",
     "brief-stewards-data-platform",
-    "brief-stewards-governance"
+    "brief-stewards-governance",
+    "evc-title",
+    "evc-run-of-show",
+    "evc-why-a-tableau-skill",
+    "evc-the-build",
+    "evc-others-automating"
   ],
   "removed": [
     "techcom-mobile-demo",
@@ -1052,7 +1057,8 @@ export const slideManagerState = {
     ],
     "chancellor-harness-report": [
       "chancellor",
-      "ir-demo"
+      "ir-demo",
+      "evc-briefing-dec-2026"
     ],
     "chancellor-tableau-mechanics": [
       "chancellor"
@@ -1077,7 +1083,8 @@ export const slideManagerState = {
     ],
     "co-get-set-up": [
       "chancellors-office",
-      "ir-demo"
+      "ir-demo",
+      "evc-briefing-dec-2026"
     ],
     "co-first-task": [
       "chancellors-office"
@@ -1113,7 +1120,8 @@ export const slideManagerState = {
     ],
     "senate-harness-features": [
       "senate",
-      "senate-briefing-dec-2026"
+      "senate-briefing-dec-2026",
+      "evc-briefing-dec-2026"
     ],
     "irdemo-title": [
       "ir-demo"
@@ -1125,7 +1133,8 @@ export const slideManagerState = {
       "ir-demo"
     ],
     "irdemo-how-it-learned": [
-      "ir-demo"
+      "ir-demo",
+      "evc-briefing-dec-2026"
     ],
     "irdemo-pick-a-report": [
       "ir-demo"
@@ -1134,10 +1143,12 @@ export const slideManagerState = {
       "data-stewards-brief"
     ],
     "brief-stewards-why-and-what": [
-      "data-stewards-brief"
+      "data-stewards-brief",
+      "evc-briefing-dec-2026"
     ],
     "brief-stewards-path-of-a-question": [
-      "data-stewards-brief"
+      "data-stewards-brief",
+      "evc-briefing-dec-2026"
     ],
     "brief-stewards-gaps-and-invitation": [
       "data-stewards-brief"
@@ -1151,6 +1162,21 @@ export const slideManagerState = {
     "cabinet-title": [
       "cabinet",
       "senate-briefing-dec-2026"
+    ],
+    "evc-title": [
+      "evc-briefing-dec-2026"
+    ],
+    "evc-run-of-show": [
+      "evc-briefing-dec-2026"
+    ],
+    "evc-why-a-tableau-skill": [
+      "evc-briefing-dec-2026"
+    ],
+    "evc-the-build": [
+      "evc-briefing-dec-2026"
+    ],
+    "evc-others-automating": [
+      "evc-briefing-dec-2026"
     ]
   },
   "views": [
@@ -1172,6 +1198,23 @@ export const slideManagerState = {
         "cabinet-department-builders",
         "cabinet-sovereign-ai",
         "senate-product-or-gateway"
+      ]
+    },
+    {
+      "id": "evc-briefing-dec-2026",
+      "label": "Executive Vice Chancellor briefing, Dec 2026",
+      "order": [
+        "evc-title",
+        "evc-run-of-show",
+        "senate-harness-features",
+        "evc-why-a-tableau-skill",
+        "irdemo-how-it-learned",
+        "evc-the-build",
+        "chancellor-harness-report",
+        "evc-others-automating",
+        "co-get-set-up",
+        "brief-stewards-why-and-what",
+        "brief-stewards-path-of-a-question"
       ]
     }
   ]
