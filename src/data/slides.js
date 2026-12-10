@@ -13692,7 +13692,6 @@ export const slides = [
   {
     "id": 5504,
     "slug": "irdemo-pick-a-report",
-    "audienceOverrides": {"evc-briefing-dec-2026":{"section":{"part":2,"total":4,"label":"A Tableau report, built live"},"speakerNotes":"Forty-five seconds, then start the live build. Let the Executive Vice Chancellor choose. Left column: rehearsed builds, aiming for about 15 minutes and stopping at 20. Graduate Enrollment Trends is the safest pick (in the December 6 rehearsal its first check sheet was saved in about nine minutes with all five headline figures matching IR). Staff and faculty by vice chancellor area is a report IR does not publish, which shows the same data answering a new question. Middle column: the Harness says the honest time and builds a one-table version. Right column: reports built from IR’s own files or surveys; the Harness says so in about a minute and offers the closest report, which is the intended behavior, not a failure. To start, type one sentence in the Harness: Rebuild IR’s (report name) report in Tableau and show me how it compares to IR’s numbers. If the browser pane shows a sign-in page, sign in there once and it carries on. Then go to the next slide while it works."}},
     "type": "content",
     "layout": "cabinet-outline",
     "title": "Pick a report",
@@ -14174,7 +14173,7 @@ export const slides = [
       }
     ],
     "durationSeconds": 15,
-    "speakerNotes": "Fifteen seconds. Thursday, December 10, 11 AM to noon, organized by Kevin. The Executive Vice Chancellor has already seen the Cabinet presentation, so skip the background on TritonAI and go straight to the work. About half the hour is live: a Tableau report builds on the shared screen while she gets her own Harness running, then the finished report, then TritonAI Insights, then open questions on AI and the roadmap. Before the meeting: the IR report skill installed and the Tableau plugin on, signed in to Tableau Dev in the Harness browser pane, Sol selected for the build, her access key approved and ready, and TritonAI Insights open in a browser tab with her access granted.",
+    "speakerNotes": "Fifteen seconds. Thursday, December 10, 11 AM to noon, organized by Kevin. The Executive Vice Chancellor has already seen the Cabinet presentation, so skip the background on TritonAI and go straight to the work. About half the hour is live: a Tableau report builds on the shared screen while she gets her own Harness running, then the finished report, then TritonAI Insights, then open questions on AI and the roadmap. Before the meeting: the Harness open on the presenting computer with a fresh thread, the IR report skill installed and the Tableau plugin on, signed in to Tableau Dev in the Harness browser pane, Sol selected for the build, her access key approved and ready, and TritonAI Insights open in a browser tab with her access granted.",
     "audiences": [
       "evc-briefing-dec-2026"
     ],
@@ -14209,8 +14208,8 @@ export const slides = [
           "what": "Why we built it, how it learned",
           "status": "7 min",
           "tone": "pilot",
-          "impact": "You pick a report",
-          "basis": "One sentence starts the build"
+          "impact": "One sentence starts a build",
+          "basis": "IR’s Graduate Enrollment Trends, in Tableau"
         },
         {
           "name": "While it builds",
@@ -14252,7 +14251,7 @@ export const slides = [
       "label": "The Harness"
     },
     "durationSeconds": 45,
-    "speakerNotes": "Forty-five seconds. The shape of the hour: a short look at the Harness, then the Tableau skill and the live build. A build takes 15 to 20 minutes and nobody should sit and watch it, so it starts early and runs on the shared screen while the Executive Vice Chancellor gets her own Harness set up, with a quick look at what others are automating. Then the finished report, then TritonAI Insights, and the last ten minutes are hers for questions on AI and the roadmap. If time runs short, shorten Insights to the live site and skip its second slide.",
+    "speakerNotes": "Forty-five seconds. The shape of the hour: a short look at the Harness, then the Tableau skill and the live build. We have chosen the report in advance, Graduate Enrollment Trends. A build takes 15 to 20 minutes and nobody should sit and watch it, so it starts early and runs on the shared screen while the Executive Vice Chancellor gets her own Harness set up, with a quick look at what others are automating. Then the finished report, then TritonAI Insights, and the last ten minutes are hers for questions on AI and the roadmap. If time runs short, shorten Insights to the live site and skip its second slide.",
     "audiences": [
       "evc-briefing-dec-2026"
     ],
@@ -14339,6 +14338,87 @@ export const slides = [
     },
     "durationSeconds": 75,
     "speakerNotes": "About 75 seconds. The question came from the Chancellor’s skunkworks meeting in early November: could AI produce the standard reports that Institutional Research publishes, and answer a follow-up question without waiting for a new report cycle? IR reports were a good first test for a simple reason: IR publishes its numbers, so we can check every figure the AI produces against them. A skill is a set of plain written instructions the Harness reads when a request matches it: for each report, which governed source to use, how to count, the traps, and IR’s figures to check against. The output is an ordinary Tableau workbook. Then make the bigger point, which is why this matters beyond Tableau: this is the same pattern we are seeing across campus. Someone captures how a piece of work is done, practices it with the Harness, checks the result, and writes down what it learned. People are finding real value in it, and most of them are not programmers. Keep the framing on turnaround and on analysts’ time going to analysis; do not get into staffing numbers.",
+    "audiences": [
+      "evc-briefing-dec-2026"
+    ],
+    "managerSection": "Executive Vice Chancellor briefing"
+  },
+  {
+    "id": 5905,
+    "slug": "evc-the-build",
+    "type": "content",
+    "layout": "cabinet-outline",
+    "title": "The report we will build",
+    "subtitle": "IR’s Graduate Enrollment Trends for Fall 2025, rebuilt in Tableau from one sentence.",
+    "content": [],
+    "compact": true,
+    "columns": [
+      {
+        "label": "The request",
+        "compact": true,
+        "items": [
+          {
+            "icon": "MessageSquare",
+            "heading": "One plain sentence",
+            "text": "“Rebuild IR’s Graduate Enrollment Trends report for Fall 2025 in Tableau and show me how it compares to IR’s numbers.”"
+          },
+          {
+            "icon": "Clock",
+            "heading": "No steering",
+            "text": "About 15 to 20 minutes on the shared screen while we keep going."
+          }
+        ]
+      },
+      {
+        "label": "What it will do",
+        "compact": true,
+        "items": [
+          {
+            "icon": "Database",
+            "heading": "Use governed data",
+            "text": "The Student Activity Hub’s fall census, the source campus analysts use."
+          },
+          {
+            "icon": "Users",
+            "heading": "Count each student once",
+            "text": "Registered graduate students by school, support type, and new or continuing."
+          },
+          {
+            "icon": "MousePointerClick",
+            "heading": "Work Tableau on screen",
+            "text": "Formulas, charts and a dashboard, the way an analyst would."
+          }
+        ]
+      },
+      {
+        "label": "How we will know it is right",
+        "compact": true,
+        "items": [
+          {
+            "icon": "Scale",
+            "heading": "Checked against IR",
+            "text": "Five published totals, from the campus headcount down to support type."
+          },
+          {
+            "icon": "ShieldCheck",
+            "heading": "A labeled draft",
+            "text": "Small counts hidden, saved in a personal space, not an official IR report."
+          },
+          {
+            "icon": "BarChart3",
+            "heading": "Rehearsed",
+            "text": "On December 6 all five totals matched IR’s published figures."
+          }
+        ]
+      }
+    ],
+    "section": {
+      "part": 2,
+      "total": 4,
+      "label": "A Tableau report, built live"
+    },
+    "durationSeconds": 45,
+    "speakerNotes": "Forty-five seconds, then start the build. We chose the report in advance: Graduate Enrollment Trends, Fall 2025, from ir.ucsd.edu. It was the most reliable build in the December 6 rehearsal: the first check sheet was saved in about nine minutes, the finished dashboard in about twenty, and all five headline totals matched IR. Type the sentence on the slide into the Harness, with Sol selected and the IR report skill installed. If the browser pane shows a Tableau sign-in page, sign in there once and it carries on. What it does: it opens the Student Activity Hub enrollment census on Tableau Dev, filters to registered graduate students at fall census (no visitors, the same scope as IR), counts each student once, splits by school, state-supported or self-supporting, and new or continuing, builds the dashboard, and saves a draft in a personal space. IR’s published Fall 2025 totals it checks against: campus 8,795; new 3,294; continuing and returning 5,501; state supported 7,326; self-supporting 1,469. If the live build stalls, open the December 6 practice dashboard in Tableau Dev as the fallback. Then move to the next slide while it works.",
     "audiences": [
       "evc-briefing-dec-2026"
     ],

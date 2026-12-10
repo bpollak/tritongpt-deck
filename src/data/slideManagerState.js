@@ -214,6 +214,7 @@ export const slideManagerState = {
     "evc-title",
     "evc-run-of-show",
     "evc-why-a-tableau-skill",
+    "evc-the-build",
     "evc-others-automating"
   ],
   "removed": [
@@ -1135,8 +1136,7 @@ export const slideManagerState = {
       "evc-briefing-dec-2026"
     ],
     "irdemo-pick-a-report": [
-      "ir-demo",
-      "evc-briefing-dec-2026"
+      "ir-demo"
     ],
     "brief-stewards-title": [
       "data-stewards-brief"
@@ -1169,6 +1169,9 @@ export const slideManagerState = {
       "evc-briefing-dec-2026"
     ],
     "evc-why-a-tableau-skill": [
+      "evc-briefing-dec-2026"
+    ],
+    "evc-the-build": [
       "evc-briefing-dec-2026"
     ],
     "evc-others-automating": [
@@ -1205,7 +1208,7 @@ export const slideManagerState = {
         "senate-harness-features",
         "evc-why-a-tableau-skill",
         "irdemo-how-it-learned",
-        "irdemo-pick-a-report",
+        "evc-the-build",
         "evc-others-automating",
         "co-get-set-up",
         "brief-stewards-why-and-what",
