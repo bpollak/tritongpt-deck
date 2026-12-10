@@ -1057,7 +1057,8 @@ export const slideManagerState = {
     ],
     "chancellor-harness-report": [
       "chancellor",
-      "ir-demo"
+      "ir-demo",
+      "evc-briefing-dec-2026"
     ],
     "chancellor-tableau-mechanics": [
       "chancellor"
@@ -1209,6 +1210,7 @@ export const slideManagerState = {
         "evc-why-a-tableau-skill",
         "irdemo-how-it-learned",
         "evc-the-build",
+        "chancellor-harness-report",
         "evc-others-automating",
         "co-get-set-up",
         "brief-stewards-why-and-what",
