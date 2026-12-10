@@ -14412,6 +14412,7 @@ export const slides = [
         ]
       }
     ],
+    "sourceNote": "Setup: a new Harness chat with Sol selected, already signed in to Tableau Dev. IR’s Fall 2025 totals to match: 8,795 campus · 3,294 new · 5,501 continuing and returning · 7,326 state supported · 1,469 self-supporting.",
     "section": {
       "part": 2,
       "total": 4,
