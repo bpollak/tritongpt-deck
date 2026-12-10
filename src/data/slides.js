@@ -12967,7 +12967,7 @@ export const slides = [
   {
     "id": 5303,
     "slug": "co-get-set-up",
-    "audienceOverrides": {"ir-demo":{"section":{"part":2,"total":3,"label":"While it builds"},"content":[{"heading":"Download the installer","text":"Open TritonAI Installer from the Get Started page."},{"heading":"Have your access key ready","text":"The approval email has a one-time link to your key."},{"heading":"Install and open","text":"Paste the key into the installer and choose Check access & install. Then open TritonAI Harness."},{"heading":"Connect your tools","text":"In Settings › Plugins, turn on Microsoft 365 and sign in with your campus account."}],"speakerNotes":"About 10 minutes, hands on, while the report builds. Have the access key approved and ready before the session so the wait for the key email does not eat the time. On the Executive Vice Chancellor’s computer: download the installer, paste the key, choose Check access and install, open the Harness, then turn on Microsoft 365 in Settings › Plugins and sign in with the campus account. Windows and Mac both work; if a typed prompt does not submit on Windows, restart the Harness once before trying anything else. Glance at the live build every few minutes and say one line about where it is. This is the last slide. After setup, run two first tasks live on the Executive Vice Chancellor’s own mail and calendar in Supervised mode (a meeting brief for a real meeting this week, then a calendar review for next week), then switch back to the finished report: read two or three numbers next to IR’s from the comparison table, and say plainly that IR’s figures remain the official ones and this is a labeled draft."}},
+    "audienceOverrides": {"evc-briefing-dec-2026":{"section":{"part":3,"total":4,"label":"While it builds"},"title":"Your own Harness, while it builds","subtitle":"About 15 minutes on your computer. Mac (Apple Silicon) or Windows.","content":[{"heading":"Download the installer","text":"Open TritonAI Installer from tritonai.ucsd.edu › Get Started."},{"heading":"Use your access key","text":"Your approval email has a one-time link to it. Save the key; never email it."},{"heading":"Install and open","text":"Paste the key into the installer and choose Check access & install. Then open TritonAI Harness."},{"heading":"Connect your tools","text":"In Settings › Plugins, turn on Microsoft 365 and sign in with your campus account."},{"heading":"A first task","text":"Ask for a brief on a real meeting this week. It prepares; you review."}],"speakerNotes":"About 15 minutes, hands on, while the report builds. Have her access key approved before the meeting so the key email does not eat the time. On her computer: download the installer, paste the key, choose Check access and install, open the Harness, then turn on Microsoft 365 in Settings › Plugins and sign in with her campus account. Keep the first session in Supervised mode. Lesson from the December 7 setup in the Chancellor’s Office: if the Microsoft 365 sign-in fails, stop and fix the plugin sign-in; do not let the Harness fall back to computer use inside her Outlook, which changed mail settings that time. If a typed prompt does not submit on Windows, restart the Harness once. First task: a meeting brief for a real meeting on her calendar this week. Glance at the live build every few minutes and say one line about where it is. When it finishes, switch to the shared screen: open the saved dashboard, read two or three numbers next to IR’s from the comparison table, and say plainly that IR’s figures remain the official ones and this is a labeled draft in a personal space."},"ir-demo":{"section":{"part":2,"total":3,"label":"While it builds"},"content":[{"heading":"Download the installer","text":"Open TritonAI Installer from the Get Started page."},{"heading":"Have your access key ready","text":"The approval email has a one-time link to your key."},{"heading":"Install and open","text":"Paste the key into the installer and choose Check access & install. Then open TritonAI Harness."},{"heading":"Connect your tools","text":"In Settings › Plugins, turn on Microsoft 365 and sign in with your campus account."}],"speakerNotes":"About 10 minutes, hands on, while the report builds. Have the access key approved and ready before the session so the wait for the key email does not eat the time. On the Executive Vice Chancellor’s computer: download the installer, paste the key, choose Check access and install, open the Harness, then turn on Microsoft 365 in Settings › Plugins and sign in with the campus account. Windows and Mac both work; if a typed prompt does not submit on Windows, restart the Harness once before trying anything else. Glance at the live build every few minutes and say one line about where it is. This is the last slide. After setup, run two first tasks live on the Executive Vice Chancellor’s own mail and calendar in Supervised mode (a meeting brief for a real meeting this week, then a calendar review for next week), then switch back to the finished report: read two or three numbers next to IR’s from the comparison table, and say plainly that IR’s figures remain the official ones and this is a labeled draft."}},
     "type": "content",
     "layout": "cabinet-outline",
     "title": "Get set up in four steps",
@@ -13233,6 +13233,7 @@ export const slides = [
   {
     "id": 5404,
     "slug": "senate-harness-features",
+    "audienceOverrides": {"evc-briefing-dec-2026":{"section":{"part":1,"total":4,"label":"The Harness"},"columns":[{"label":"Features","compact":true,"items":[{"icon":"Brain","heading":"Memory","text":"Recalls past work and decisions"},{"icon":"Bot","heading":"Helper agents","text":"Keep several tasks moving at once"},{"icon":"CalendarClock","heading":"Automations","text":"Run on a schedule or a trigger"},{"icon":"MousePointerClick","heading":"Computer use","text":"Works in your files, apps, and browser"},{"icon":"Smartphone","heading":"Phone access","text":"Start work on a connected computer"},{"icon":"Lightbulb","heading":"Ideas","text":"Suggestions from your recent work"}]},{"label":"Plugins","chips":[{"icon":"Mail","label":"Microsoft 365"},{"icon":"FolderOpen","label":"Google Workspace"},{"icon":"GraduationCap","label":"UCSD Assistant"},{"icon":"ClipboardList","label":"Kuali Build"},{"icon":"ListChecks","label":"Jira"},{"icon":"Github","label":"GitHub"},{"icon":"Network","label":"n8n"},{"icon":"Shapes","label":"Lucid"}],"chipColumns":1,"dense":true},{"label":"Skills","chips":[{"icon":"Mail","label":"Email and calendars"},{"icon":"FileSpreadsheet","label":"Documents and spreadsheets"},{"icon":"BarChart3","label":"Tableau reports"},{"icon":"Tags","label":"Data classification"},{"icon":"Globe","label":"Websites and accessibility"}],"chipColumns":1,"chipExtra":{"icon":"CircleDot","label":"Record your own"},"footnoteIcon":"ShieldCheck","footnote":"Supervised mode pauses for your approval. Files stay on your computer."}],"speakerNotes":"About a minute; this is the stage-setter. Do not read the list. The Harness is UC San Diego’s desktop AI workspace: you hand it real work, and it uses your files and campus tools while you stay in charge. Three columns. Features: what it can do on its own, including memory, helper agents, scheduled automations, and computer use, which is how it will drive Tableau in a few minutes. Plugins: the campus systems it can reach, each within your own account permissions; eight ship with it, and Microsoft 365 is the one you will turn on today. Skills: saved know-how for work that repeats. Some come built in; the Tableau report skill is one our team built and shared; and anyone can record their own and share it with campus. That last point is the thread for the hour: the Tableau skill is one example of people capturing how work is done so the Harness can repeat it. Supervised mode asks before it acts, and files stay on your computer."}},
     "type": "content",
     "layout": "cabinet-outline",
     "title": "Key Harness features",
@@ -13613,6 +13614,7 @@ export const slides = [
   {
     "id": 5507,
     "slug": "irdemo-how-it-learned",
+    "audienceOverrides": {"evc-briefing-dec-2026":{"section":{"part":2,"total":4,"label":"A Tableau report, built live"}}},
     "type": "content",
     "layout": "cabinet-outline",
     "title": "How the Harness learned IR’s reports",
@@ -13690,6 +13692,7 @@ export const slides = [
   {
     "id": 5504,
     "slug": "irdemo-pick-a-report",
+    "audienceOverrides": {"evc-briefing-dec-2026":{"section":{"part":2,"total":4,"label":"A Tableau report, built live"},"speakerNotes":"Forty-five seconds, then start the live build. Let the Executive Vice Chancellor choose. Left column: rehearsed builds, aiming for about 15 minutes and stopping at 20. Graduate Enrollment Trends is the safest pick (in the December 6 rehearsal its first check sheet was saved in about nine minutes with all five headline figures matching IR). Staff and faculty by vice chancellor area is a report IR does not publish, which shows the same data answering a new question. Middle column: the Harness says the honest time and builds a one-table version. Right column: reports built from IR’s own files or surveys; the Harness says so in about a minute and offers the closest report, which is the intended behavior, not a failure. To start, type one sentence in the Harness: Rebuild IR’s (report name) report in Tableau and show me how it compares to IR’s numbers. If the browser pane shows a sign-in page, sign in there once and it carries on. Then go to the next slide while it works."}},
     "type": "content",
     "layout": "cabinet-outline",
     "title": "Pick a report",
@@ -13794,6 +13797,7 @@ export const slides = [
   {
     "id": 5802,
     "slug": "brief-stewards-why-and-what",
+    "audienceOverrides": {"evc-briefing-dec-2026":{"section":{"part":4,"total":4,"label":"TritonAI Insights"},"speakerNotes":"About a minute. Leadership asked whether AI could make campus data more approachable, answering questions the way dashboards and reports set out to, especially at the leadership level. The answers are often already in our reports; the hard part is knowing which report holds the answer and where to find it. Insights is one way to discover that data: a fixed list of prepared questions across research, finance, workforce, students, rankings and across domains, because leaders did not always know which question to ask. Be precise about the data: it is data exported from reports on a known date, plus extracts from governed Activity Hub data sources. Who has it: the Chancellor’s Office. It runs on campus behind single sign-on, and both the application and the AI model run at UC San Diego. Where it stands: on December 1 we briefed the Council of Data Stewards and asked them to verify the answers in their own areas, and we are keeping it contained in scope and audience while that happens. Then switch to the live site."}},
     "type": "content",
     "layout": "cabinet-outline",
     "title": "Why we built it, and what it is",
@@ -13869,6 +13873,7 @@ export const slides = [
   {
     "id": 5803,
     "slug": "brief-stewards-path-of-a-question",
+    "audienceOverrides": {"evc-briefing-dec-2026":{"section":{"part":4,"total":4,"label":"TritonAI Insights"},"speakerNotes":"About a minute, then the live site. Walk it left to right. For most listed questions a stored answer opens, prepared ahead of time from the exported data; no AI runs, and everyone sees the same answer. For a question with no stored answer, the AI writes a read-only query against the data warehouse or the dated copies, explains the result, and the text is shown only if every number matches the query results; if one does not, only the table is shown. The AI writes queries and explanations; it does not define measures and cannot change data. Testing: an AI agent tests the site end to end, signed in as a user would be, asks every listed question, traces each figure, and flags any mismatch for a person to review. In the live site, ask one prepared question in her area, then one typed question, and point out the source and data date on the answer. The honest limits, if asked: the data is a dated export that is refreshed by hand, and where two reports define a measure differently, Insights can only say which one it used; settling that is a job for data governance, not for the tool."}},
     "type": "content",
     "layout": "cabinet-outline",
     "title": "What happens when a question is asked",
@@ -14139,5 +14144,274 @@ export const slides = [
       "data-stewards-brief"
     ],
     "managerSection": "Council of Data Stewards (compact)"
+  },
+  /* evc-briefing view (generated) */
+  {
+    "id": 5901,
+    "slug": "evc-title",
+    "type": "title",
+    "layout": "title-hero",
+    "content": [],
+    "title": "AI That Does the Work",
+    "subtitle": "The TritonAI Harness, a Tableau report built live, and TritonAI Insights",
+    "conference": "Executive Vice Chancellor briefing · December 10, 2026",
+    "arc": [
+      {
+        "label": "The Harness",
+        "note": "Skills and plugins for real work"
+      },
+      {
+        "label": "A Tableau report",
+        "note": "Built live while we talk"
+      },
+      {
+        "label": "Your own Harness",
+        "note": "Set up while it builds"
+      },
+      {
+        "label": "TritonAI Insights",
+        "note": "Answers from campus data"
+      }
+    ],
+    "durationSeconds": 15,
+    "speakerNotes": "Fifteen seconds. Thursday, December 10, 11 AM to noon, organized by Kevin. The Executive Vice Chancellor has already seen the Cabinet presentation, so skip the background on TritonAI and go straight to the work. About half the hour is live: a Tableau report builds on the shared screen while she gets her own Harness running, then the finished report, then TritonAI Insights, then open questions on AI and the roadmap. Before the meeting: the IR report skill installed and the Tableau plugin on, signed in to Tableau Dev in the Harness browser pane, Sol selected for the build, her access key approved and ready, and TritonAI Insights open in a browser tab with her access granted.",
+    "audiences": [
+      "evc-briefing-dec-2026"
+    ],
+    "managerSection": "Executive Vice Chancellor briefing"
+  },
+  {
+    "id": 5902,
+    "slug": "evc-run-of-show",
+    "type": "content",
+    "layout": "cabinet-outline",
+    "title": "The plan for the hour",
+    "subtitle": "About half of it is live. The report builds on one screen while we keep going.",
+    "content": [],
+    "compact": true,
+    "impactTable": {
+      "headers": [
+        "Step",
+        "Time",
+        "What happens"
+      ],
+      "rows": [
+        {
+          "name": "The Harness",
+          "what": "What it can reach and do",
+          "status": "5 min",
+          "tone": "pilot",
+          "impact": "Skills and plugins",
+          "basis": "The pieces the rest of the hour uses"
+        },
+        {
+          "name": "The Tableau skill",
+          "what": "Why we built it, how it learned",
+          "status": "7 min",
+          "tone": "pilot",
+          "impact": "You pick a report",
+          "basis": "One sentence starts the build"
+        },
+        {
+          "name": "While it builds",
+          "what": "Your own Harness, on your computer",
+          "status": "15 min",
+          "tone": "live",
+          "impact": "Installed and connected",
+          "basis": "Plus what others on campus are automating"
+        },
+        {
+          "name": "The finished report",
+          "what": "Back to the shared screen",
+          "status": "5 min",
+          "tone": "progress",
+          "impact": "Its numbers next to IR’s",
+          "basis": "A labeled draft, not an official report"
+        },
+        {
+          "name": "TritonAI Insights",
+          "what": "Two slides, then the live site",
+          "status": "15 min",
+          "tone": "live",
+          "impact": "Ask a question, read the answer",
+          "basis": "And what each answer rests on"
+        },
+        {
+          "name": "Your questions",
+          "what": "AI at UC San Diego and the roadmap",
+          "status": "10 min",
+          "tone": "pilot",
+          "impact": "Open discussion",
+          "basis": ""
+        }
+      ]
+    },
+    "section": {
+      "part": 1,
+      "total": 4,
+      "label": "The Harness"
+    },
+    "durationSeconds": 45,
+    "speakerNotes": "Forty-five seconds. The shape of the hour: a short look at the Harness, then the Tableau skill and the live build. A build takes 15 to 20 minutes and nobody should sit and watch it, so it starts early and runs on the shared screen while the Executive Vice Chancellor gets her own Harness set up, with a quick look at what others are automating. Then the finished report, then TritonAI Insights, and the last ten minutes are hers for questions on AI and the roadmap. If time runs short, shorten Insights to the live site and skip its second slide.",
+    "audiences": [
+      "evc-briefing-dec-2026"
+    ],
+    "managerSection": "Executive Vice Chancellor briefing"
+  },
+  {
+    "id": 5903,
+    "slug": "evc-why-a-tableau-skill",
+    "type": "content",
+    "layout": "cabinet-outline",
+    "title": "Why we built a skill for Tableau reports",
+    "subtitle": "Leadership asked whether AI could build the reports campus relies on. The approach reaches well beyond Tableau.",
+    "content": [],
+    "compact": true,
+    "columns": [
+      {
+        "label": "Why IR reports",
+        "compact": true,
+        "items": [
+          {
+            "icon": "Users",
+            "heading": "Leadership asked",
+            "text": "Could AI build the standard reports leaders rely on, and answer the next question sooner?"
+          },
+          {
+            "icon": "Scale",
+            "heading": "A fair test",
+            "text": "IR publishes its figures, so every number the AI produces can be checked."
+          },
+          {
+            "icon": "Database",
+            "heading": "Governed campus data",
+            "text": "Built from the Activity Hubs, the same sources campus analysts use."
+          }
+        ]
+      },
+      {
+        "label": "What a skill is",
+        "compact": true,
+        "items": [
+          {
+            "icon": "BookOpen",
+            "heading": "Know-how, written down",
+            "text": "Sources, counting rules, known traps and check figures, in plain instructions."
+          },
+          {
+            "icon": "MessageSquare",
+            "heading": "Used on request",
+            "text": "The Harness reads the skill whenever a request matches it."
+          },
+          {
+            "icon": "BarChart3",
+            "heading": "An ordinary result",
+            "text": "A saved Tableau workbook people can reopen and refresh. No AI needed."
+          }
+        ]
+      },
+      {
+        "label": "The bigger pattern",
+        "compact": true,
+        "items": [
+          {
+            "icon": "ClipboardList",
+            "heading": "Capture how the work is done",
+            "text": "Practice, check the result, and write down what was learned."
+          },
+          {
+            "icon": "Lightbulb",
+            "heading": "Built by the people who do it",
+            "text": "Staff are building and sharing skills for their own work, without code."
+          },
+          {
+            "icon": "Network",
+            "heading": "Reused across campus",
+            "text": "A skill one person builds can be shared through the Skills Library."
+          }
+        ]
+      }
+    ],
+    "section": {
+      "part": 2,
+      "total": 4,
+      "label": "A Tableau report, built live"
+    },
+    "durationSeconds": 75,
+    "speakerNotes": "About 75 seconds. The question came from the Chancellor’s skunkworks meeting in early November: could AI produce the standard reports that Institutional Research publishes, and answer a follow-up question without waiting for a new report cycle? IR reports were a good first test for a simple reason: IR publishes its numbers, so we can check every figure the AI produces against them. A skill is a set of plain written instructions the Harness reads when a request matches it: for each report, which governed source to use, how to count, the traps, and IR’s figures to check against. The output is an ordinary Tableau workbook. Then make the bigger point, which is why this matters beyond Tableau: this is the same pattern we are seeing across campus. Someone captures how a piece of work is done, practices it with the Harness, checks the result, and writes down what it learned. People are finding real value in it, and most of them are not programmers. Keep the framing on turnaround and on analysts’ time going to analysis; do not get into staffing numbers.",
+    "audiences": [
+      "evc-briefing-dec-2026"
+    ],
+    "managerSection": "Executive Vice Chancellor briefing"
+  },
+  {
+    "id": 5904,
+    "slug": "evc-others-automating",
+    "type": "content",
+    "layout": "cabinet-outline",
+    "title": "Others are automating their own work",
+    "subtitle": "The same pattern, other jobs. Most of these were built by people who do not write code.",
+    "content": [],
+    "compact": true,
+    "impactTable": {
+      "headers": [
+        "Who",
+        "Status",
+        "What it does"
+      ],
+      "rows": [
+        {
+          "name": "Adam DiProfio",
+          "what": "Budget and Finance, Academic Affairs",
+          "status": "Daily use",
+          "tone": "live",
+          "impact": "A daily planner agent",
+          "basis": "Reads his inbox and calendar and plans focus time between meetings. Built in plain language in about two hours."
+        },
+        {
+          "name": "Business and Financial Services",
+          "what": "Accounts receivable",
+          "status": "Pilot",
+          "tone": "pilot",
+          "impact": "Cash receipts entry",
+          "basis": "The Harness works the receipts on screen; the team reviews. Proof of concept through December."
+        },
+        {
+          "name": "Chancellor’s Office",
+          "what": "Executive support staff",
+          "status": "In use",
+          "tone": "live",
+          "impact": "Daily briefs and email triage",
+          "basis": "What needs attention today, with the context to act on it."
+        },
+        {
+          "name": "ITS Service Desk",
+          "what": "Support analysts",
+          "status": "Building",
+          "tone": "progress",
+          "impact": "Ticket analysis",
+          "basis": "Sorts and summarizes service tickets to find recurring problems."
+        },
+        {
+          "name": "An ITS manager",
+          "what": "Team leadership",
+          "status": "In use",
+          "tone": "live",
+          "impact": "Performance notes",
+          "basis": "Pulls wins and follow-ups from meeting notes for staff evaluations."
+        }
+      ]
+    },
+    "section": {
+      "part": 3,
+      "total": 4,
+      "label": "While it builds"
+    },
+    "durationSeconds": 90,
+    "speakerNotes": "About a minute and a half, once the build is running. Lead with Adam DiProfio, Director of Budget and Finance in Academic Affairs, who showed this to the AI Champions group on December 9. He calls himself a non-technical citizen developer. One plain-language request on November 19 gave him a working agent in about six minutes; it reads his inbox and calendar (read-only) and a project list, and plans 25 to 90 minute work blocks between his meetings, with lunch protected. When scrolling back through the chat got old, he asked the Harness for a drag-and-drop dashboard, and it built one; he wrote no code. In total, about two hours of his own time. He says it saves him a ton of time, and he is now packaging it as a skill others can use. The rest, briefly: the accounts receivable team in Business and Financial Services is piloting cash receipts entry, about 60 receipts a day, run by a non-technical user; Chancellor’s Office staff use it for daily briefs and email triage; the Service Desk is analyzing and classifying tickets; and an ITS manager pulls performance wins from meeting notes. The point is the pattern, not the tool: people who know the work are automating it themselves. Transcript matching and contract review are separate production AI workflows built by the ITS AI team, not Harness examples; keep them apart if they come up.",
+    "audiences": [
+      "evc-briefing-dec-2026"
+    ],
+    "managerSection": "Executive Vice Chancellor briefing"
   }
 ];
